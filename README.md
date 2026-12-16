@@ -2,7 +2,7 @@
 
 Ferramenta web para comparar investimentos brasileiros de renda fixa e fundos pelo **rendimento líquido de imposto de renda** — porque é o valor que efetivamente fica com o investidor.
 
-🔗 **Demo ao vivo:** _(adicione aqui o link do GitHub Pages após publicar)_
+🔗 **Demo ao vivo:** _https://koddin.github.io/comparador-de-investimentos/_
 
 ## O que faz
 
