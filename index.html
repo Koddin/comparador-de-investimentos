@@ -6,7 +6,20 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23071f3d'/%3E%3Cstop offset='1' stop-color='%230e5a4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M45 20a17 17 0 1 0 0 24' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M24 45 33 25l9 20' fill='none' stroke='%23f2b33d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 32h15' stroke='%232fbf9f' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='19' r='4' fill='%23f2b33d'/%3E%3C/svg%3E">
 <title>Comparador de Investimentos — rendimento líquido de IR | Giovane Amaral</title>
-<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, com taxas Selic e CDI buscadas nas fontes oficiais do Banco Central.">
+<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, simule financiamentos SAC e Price e descubra a taxa efetiva de um contrato, com taxas oficiais do Banco Central.">
+<link rel="canonical" href="https://koddin.github.io/comparador-de-investimentos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Giovane Amaral — Finanças, Marketing e Tecnologia">
+<meta property="og:title" content="Comparador de Investimentos — rendimento líquido de IR">
+<meta property="og:description" content="CDB, LCI/LCA, Tesouro Selic, fundos e poupança pelo que sobra depois do IR — e financiamento SAC x Price, amortização extra e taxa efetiva de contrato. Taxas oficiais do Banco Central em tempo real.">
+<meta property="og:url" content="https://koddin.github.io/comparador-de-investimentos/">
+<meta property="og:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
+<meta property="og:image:alt" content="Comparador de Investimentos de Giovane Amaral — rendimento líquido de imposto de renda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comparador de Investimentos — rendimento líquido de IR">
+<meta name="twitter:description" content="Compare investimentos pelo valor líquido de IR e simule financiamento SAC x Price, com taxas oficiais do Banco Central.">
+<meta name="twitter:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -100,11 +113,15 @@
     background:color-mix(in srgb, var(--bg) 88%, transparent);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   }
-  .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:640px}
+  .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:880px}
   .tabs button{
     flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--muted);
-    font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;padding:8px 12px;
+    font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;padding:8px 10px;
     transition:background .18s ease,color .18s ease;
+  }
+  @media (max-width:640px){
+    .tabs{flex-wrap:wrap;border-radius:22px}
+    .tabs button{flex:1 1 44%;font-size:.92rem}
   }
   .tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
   @media (prefers-color-scheme:dark){.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}}
@@ -300,6 +317,138 @@
   .footer-brand .fb-tag{font-size:.8rem}
   footer a{font-weight:700;text-decoration:none;padding:10px 0;display:inline-block}
   footer a:hover{text-decoration:underline}
+
+  /* ---------- toolbar / compartilhar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .btn-action{
+    min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--accent);
+    background:var(--surface);color:var(--accent);font:inherit;font-weight:800;font-size:.93rem;cursor:pointer;
+    box-shadow:var(--shadow);transition:background .15s ease;
+  }
+  .btn-action:hover{background:var(--accent-soft)}
+  .share-box{
+    margin-top:12px;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .share-box p{margin:0 0 10px;font-size:.92rem}
+  .share-box .share-row{display:flex;gap:10px;flex-wrap:wrap}
+  .share-box input{flex:1 1 280px;font-size:.85rem;font-family:"IBM Plex Mono",monospace}
+  .share-box .btn-action{box-shadow:none}
+
+  /* ---------- financiamento ---------- */
+  .fin-layout{display:grid;grid-template-columns:352px 1fr;gap:20px;margin-top:14px;align-items:start}
+  @media (min-width:901px){.fin-controls{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}}
+  @media (max-width:900px){.fin-layout{grid-template-columns:1fr}}
+  .fin-results{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:720px){.sys-grid{grid-template-columns:1fr}}
+  .sys-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;min-width:0}
+  .sys-card.is-cheaper{border:1.5px solid var(--accent);background:linear-gradient(160deg,var(--accent-soft),var(--surface) 55%)}
+  .sys-card h3{margin:0;font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .sys-card .sys-desc{color:var(--muted);font-size:.88rem;margin:4px 0 16px}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+  .stat .s-l{color:var(--muted);font-size:.76rem;display:block}
+  .stat .s-v{font-weight:800;font-size:1.06rem}
+  .stat.big .s-v{font-size:1.35rem}
+  .extra-box{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .extra-box h4{margin:0 0 8px;font-size:.92rem;font-weight:800}
+  .extra-box p{margin:0 0 6px;font-size:.9rem}
+  .extra-box .saving{color:var(--accent);font-weight:800}
+  .segmented{display:inline-flex;flex-wrap:wrap;gap:5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .segmented button{
+    min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;padding:7px 17px;
+  }
+  .segmented button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme:dark){.segmented button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}}
+  .table-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+  .table-controls .tc-label{font-size:.85rem;font-weight:800;color:var(--muted)}
+  .table-scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  table.amort{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.amort th,table.amort td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.amort th:first-child,table.amort td:first-child{text-align:left}
+  table.amort thead th{position:sticky;top:0;background:var(--surface2);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;z-index:1}
+  table.amort td{font-family:"IBM Plex Mono",monospace;font-size:.86rem}
+  table.amort td:first-child{font-family:"Public Sans",sans-serif;font-weight:700}
+  @media (max-width:560px){
+    table.amort th,table.amort td{padding:7px 4px}
+    table.amort td{font-size:.69rem;letter-spacing:-.02em}
+    table.amort th{font-size:.62rem;white-space:normal;line-height:1.25}
+    table.amort td:first-child{font-size:.72rem}
+  }
+  .two-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:start}
+  @media (max-width:900px){.two-cards{grid-template-columns:1fr}}
+  .result-strip{
+    margin-top:16px;background:var(--accent-soft);border:1px solid var(--accent);
+    border-radius:14px;padding:16px 18px;
+  }
+  .result-strip .r-label{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .result-strip .r-value{font-size:1.65rem;font-weight:800;line-height:1.2}
+  .result-strip p{margin:6px 0 0;font-size:.91rem}
+  .prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media (max-width:720px){.prop-grid{grid-template-columns:1fr}}
+  .prop-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:var(--surface2);min-width:0}
+  .prop-card.is-cheaper{border:1.5px solid var(--accent);background:var(--surface)}
+  .prop-card h3{margin:0 0 13px;font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .prop-result{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+
+  /* ---------- meta / objetivo ---------- */
+  .meta-card{margin-top:20px}
+  .meta-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:720px){.meta-inputs{grid-template-columns:1fr}}
+  .meta-list{display:flex;flex-direction:column;margin-top:8px}
+  .meta-row{
+    display:grid;grid-template-columns:34px 1fr auto;gap:6px 14px;align-items:center;
+    padding:14px 4px;border-top:1px solid var(--line);
+  }
+  .meta-row:first-child{border-top:0}
+  .meta-row .m-aporte{text-align:right}
+  .meta-row .m-aporte .v{font-size:1.22rem;font-weight:800;color:var(--accent)}
+  .meta-row .m-aporte .l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .meta-row .m-detail{grid-column:2/4;color:var(--muted);font-size:.86rem}
+  @media (max-width:560px){
+    .meta-row{grid-template-columns:34px 1fr}
+    .meta-row .m-aporte{grid-column:2;text-align:left}
+    .meta-row .m-detail{grid-column:2}
+  }
+
+  /* ---------- como calculo ---------- */
+  .formula{
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+    padding:13px 16px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;
+    overflow-wrap:anywhere;margin:8px 0;line-height:1.7;
+  }
+  .edu ul{margin:6px 0 10px;padding-left:20px}
+  .edu li{margin-bottom:5px}
+  .sources{list-style:none;padding:0;margin:8px 0}
+  .sources li{margin-bottom:9px;font-size:.93rem}
+  .sources a{font-weight:700}
+
+  /* ---------- impressão ---------- */
+  .print-head{display:none}
+  @media print{
+    :root{
+      --bg:#fff;--surface:#fff;--surface2:#f4f6f8;--ink:#111;--muted:#444;--line:#bbb;
+      --accent:#0b6b57;--accent-soft:#eef6f3;--amber:#7a5606;--amber-soft:#fdf6e3;
+      --c-cdb:#1463b8;--c-lci:#0e7c66;--c-tesouro:#7a4fb5;--c-fundo:#c2622d;--c-poupanca:#71828f;
+      --c-rflp:#1463b8;--c-rfcp:#2b8a9e;--c-multi:#c2622d;--c-acoes:#b3402e;--c-cambial:#7a4fb5;--c-prev:#0e7c66;
+      --shadow:none;
+    }
+    body{background:#fff;color:#111;font-size:12.5px}
+    header.hero,.tabs-bar,.toolbar,.share-box,.presets,input[type="range"],
+    details.help,.btn-refresh,.btn-secondary,.segmented,footer a{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .print-head{display:block;margin-bottom:16px;border-bottom:2px solid #111;padding-bottom:10px}
+    .print-head h1{font-size:20px;margin:0 0 4px}
+    .print-head p{margin:0;color:#444;font-size:12px}
+    .layout,.fin-layout{grid-template-columns:1fr;grid-template-areas:"winner" "controls" "rank" "chart"}
+    .area-controls,.fin-controls{position:static;max-height:none;overflow:visible}
+    .card,.sys-card,.winner,.disclaimer{box-shadow:none;break-inside:avoid-page}
+    .rank-row,.meta-row{break-inside:avoid}
+    .table-scroll{max-height:none;overflow:visible}
+    a{color:#111;text-decoration:none}
+    footer{margin-top:18px}
+  }
 </style>
 </head>
 <body>
@@ -328,17 +477,18 @@
         <span class="dot-live" aria-hidden="true"></span>
         <span class="rs-main" id="rate-status-main">Buscando as taxas no Banco Central…</span>
         <button type="button" class="btn-refresh" id="btn-refresh-rates">Atualizar taxas</button>
-        <span class="rs-detail" id="rate-status-detail">Selic, CDI e TR vêm das séries oficiais do BCB (SGS). Você pode editar qualquer valor.</span>
+        <span class="rs-detail" id="rate-status-detail">Selic, CDI, TR e IPCA vêm das séries oficiais do BCB (SGS). Você pode editar qualquer valor.</span>
       </div>
     </div>
 
     <h1>Comparador de Investimentos</h1>
-    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <strong>depois do imposto de renda</strong>, não pela taxa anunciada.</p>
+    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <strong>depois do imposto de renda</strong>, não pela taxa anunciada. E, na aba Financiamento, SAC x Price e a taxa real escondida num contrato.</p>
 
     <div class="rate-chips" aria-label="Taxas de referência">
       <span class="chip" id="chip-selic">Selic <b id="chip-selic-v">13,75% a.a.</b><span class="manual-tag">manual</span></span>
       <span class="chip" id="chip-cdi">CDI <b id="chip-cdi-v">13,65% a.a.</b><span class="manual-tag">manual</span></span>
       <span class="chip" id="chip-tr">TR <b id="chip-tr-v">0,00% a.m.</b><span class="manual-tag">manual</span></span>
+      <span class="chip" id="chip-ipca">IPCA 12 meses <b id="chip-ipca-v">4,82% a.a.</b><span class="manual-tag">manual</span></span>
     </div>
 
     <div class="journey" aria-label="Como usar">
@@ -350,10 +500,29 @@
 </header>
 
 <div class="wrap" id="conteudo">
+  <div class="print-head" aria-hidden="true">
+    <h1>Comparador de Investimentos — rendimento líquido de IR</h1>
+    <p id="print-meta">Giovane Amaral · Finanças · Marketing · Tecnologia</p>
+  </div>
   <div class="tabs-bar">
-    <div class="tabs" role="tablist" aria-label="Tipo de comparação">
+    <div class="tabs" role="tablist" aria-label="Ferramentas">
       <button type="button" role="tab" id="tab-renda-fixa" aria-controls="panel-renda-fixa" aria-selected="true">Renda fixa</button>
-      <button type="button" role="tab" id="tab-fundos" aria-controls="panel-fundos" aria-selected="false" tabindex="-1">Fundos de investimento</button>
+      <button type="button" role="tab" id="tab-fundos" aria-controls="panel-fundos" aria-selected="false" tabindex="-1">Fundos</button>
+      <button type="button" role="tab" id="tab-financiamento" aria-controls="panel-financiamento" aria-selected="false" tabindex="-1">Financiamento</button>
+      <button type="button" role="tab" id="tab-como-calculo" aria-controls="panel-como-calculo" aria-selected="false" tabindex="-1">Como calculo</button>
+    </div>
+  </div>
+  <div>
+    <div class="toolbar">
+      <button type="button" class="btn-action" id="btn-share">Compartilhar simulação</button>
+      <button type="button" class="btn-action" id="btn-print">Imprimir / salvar PDF</button>
+    </div>
+    <div class="share-box" id="share-box" hidden>
+      <p id="share-status"><strong>Link da sua simulação pronto.</strong> Quem abrir vê exatamente estes valores preenchidos.</p>
+      <div class="share-row">
+        <input id="share-link" type="text" readonly aria-label="Link da simulação">
+        <button type="button" class="btn-action" id="btn-copy-share">Copiar link</button>
+      </div>
     </div>
   </div>
 
@@ -421,6 +590,17 @@
           </div>
         </div>
 
+        <div class="field">
+          <div class="label-row">
+            <label for="ipca">IPCA acumulado em 12 meses (% ao ano)</label>
+            <details class="help"><summary aria-label="Para que serve o IPCA">?</summary>
+              <div class="help-body">É a inflação oficial dos últimos 12 meses (série SGS 13522 do Banco Central, calculada pelo IBGE). A simulação usa esse valor como premissa de inflação futura para mostrar o <strong>ganho real</strong>: quanto o seu dinheiro cresce acima da inflação, já líquido de IR. Edite para testar outros cenários.</div>
+            </details>
+          </div>
+          <div class="input-row"><input id="ipca" type="text" inputmode="decimal" value="4,82" autocomplete="off"><span class="suffix">% a.a.</span></div>
+          <p class="hint">Premissa do ganho real exibido no ranking. Também buscado no Banco Central.</p>
+        </div>
+
         <div class="prod-edit">
           <h3>Taxa de cada produto</h3>
           <p class="sub">Edite para comparar ofertas reais que você recebeu.</p>
@@ -482,12 +662,34 @@
       </section>
     </div>
 
+    <section class="card meta-card" aria-labelledby="meta-title">
+      <h2 id="meta-title">Meta: quanto guardar por mês?</h2>
+      <p class="sub">Diga quanto quer juntar e em quanto tempo. A conta roda ao contrário: para cada produto, encontra o aporte mensal que atinge a meta <strong>já líquido de IR, IOF e come-cotas</strong>, usando as taxas que você ajustou acima.</p>
+      <div class="meta-inputs">
+        <div class="field">
+          <div class="label-row"><label for="meta-valor">Quero juntar</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="meta-valor" type="text" inputmode="decimal" value="100.000" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="meta-prazo">Em quantos meses</label></div>
+          <div class="input-row"><input id="meta-prazo" type="text" inputmode="decimal" value="36" autocomplete="off"><span class="suffix">meses</span></div>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="meta-inicial">Já tenho guardado</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="meta-inicial" type="text" inputmode="decimal" value="10.000" autocomplete="off"></div>
+        </div>
+      </div>
+      <p class="sub" id="meta-sub" style="margin-bottom:6px"></p>
+      <div class="meta-list" id="meta-list"></div>
+      <p class="hint" style="color:var(--muted);font-size:.82rem;margin:12px 0 0">O primeiro aporte é considerado hoje e os demais no início de cada mês, como no restante da simulação. Taxas constantes no período; se CDI ou Selic mudarem, o aporte necessário muda junto.</p>
+    </section>
+
     <section class="card edu" aria-labelledby="edu-title">
       <h2 id="edu-title">Entenda as regras que a simulação aplica</h2>
       <div class="edu-grid">
         <div>
-          <h3>De onde vêm Selic, CDI e TR?</h3>
-          <p>Ao abrir a página (e ao tocar em “Atualizar taxas”), o navegador consulta as APIs públicas do <strong>Banco Central do Brasil</strong> — o sistema SGS de séries temporais: Selic meta na série <strong>432</strong>, CDI anualizado na <strong>4389</strong> e TR na <strong>226</strong>. O selo no topo mostra a data do dado retornado; se não houver conexão, a página usa valores de referência e avisa. Qualquer taxa pode ser editada para testar cenários — nesse caso ela é marcada como “manual”.</p>
+          <h3>De onde vêm Selic, CDI, TR e IPCA?</h3>
+          <p>Ao abrir a página (e ao tocar em “Atualizar taxas”), o navegador consulta as APIs públicas do <strong>Banco Central do Brasil</strong> — o sistema SGS de séries temporais: Selic meta na série <strong>432</strong>, CDI anualizado na <strong>4389</strong>, TR na <strong>226</strong> e IPCA acumulado em 12 meses na <strong>13522</strong> (este último alimenta o ganho real do ranking). O selo no topo mostra a data do dado retornado; se não houver conexão, a página usa valores de referência e avisa. Qualquer taxa pode ser editada para testar cenários — nesse caso ela é marcada como “manual”.</p>
 
           <h3>IR regressivo: quanto mais tempo, menos imposto</h3>
           <p>CDB, Tesouro e fundos pagam imposto de renda só sobre o rendimento, e a alíquota cai com o tempo de aplicação:</p>
@@ -620,6 +822,294 @@
     </section>
   </div>
 
+  <!-- ================= ABA FINANCIAMENTO ================= -->
+  <div role="tabpanel" id="panel-financiamento" aria-labelledby="tab-financiamento" hidden>
+    <div class="fin-layout">
+      <section class="card fin-controls" aria-labelledby="fin-title">
+        <h2 id="fin-title">SAC x Price</h2>
+        <p class="sub">Os dois sistemas lado a lado, com a mesma taxa e o mesmo prazo. A diferença está no caminho: no SAC a parcela começa maior e cai; na Price ela é fixa.</p>
+
+        <div class="field">
+          <div class="label-row"><label for="fin-bem">Valor do bem</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="fin-bem" type="text" inputmode="decimal" value="300.000" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="fin-entrada">Entrada</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="fin-entrada" type="text" inputmode="decimal" value="60.000" autocomplete="off"></div>
+          <p class="hint" id="fin-financiado-hint"></p>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="label-row"><label for="fin-prazo">Prazo</label></div>
+            <div class="input-row"><input id="fin-prazo" type="text" inputmode="decimal" value="360" autocomplete="off"><span class="suffix">meses</span></div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="fin-taxa">Taxa de juros</label>
+              <details class="help"><summary aria-label="Sobre a taxa de juros">?</summary>
+                <div class="help-body">Use a taxa <strong>efetiva mensal</strong> do contrato. Se a proposta anuncia a taxa ao ano, converta: taxa mensal = (1 + taxa anual)<sup>1/12</sup> − 1. Exemplo: 10,69% ao ano ≈ 0,85% ao mês. Seguros e tarifas não entram aqui — eles aparecem no comparador de propostas abaixo.</div>
+              </details>
+            </div>
+            <div class="input-row"><input id="fin-taxa" type="text" inputmode="decimal" value="0,85" autocomplete="off"><span class="suffix">% a.m.</span></div>
+            <p class="hint" id="fin-taxa-aa"></p>
+          </div>
+        </div>
+        <div class="presets" role="group" aria-label="Prazos rápidos do financiamento">
+          <button type="button" data-finpreset="12">12 meses</button>
+          <button type="button" data-finpreset="60">5 anos</button>
+          <button type="button" data-finpreset="180">15 anos</button>
+          <button type="button" data-finpreset="360" aria-pressed="true">30 anos</button>
+        </div>
+
+        <div class="prod-edit">
+          <h3>Amortização extra mensal</h3>
+          <p class="sub">Pagar um valor a mais todo mês, direto no saldo devedor. É onde mora a economia de verdade num financiamento longo.</p>
+          <div class="field">
+            <div class="label-row"><label for="fin-extra">Valor extra por mês <span style="color:var(--muted);font-weight:400">(opcional)</span></label></div>
+            <div class="input-row"><span class="prefix">R$</span><input id="fin-extra" type="text" inputmode="decimal" value="500" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="fin-extra-modo">Usar o extra para</label></div>
+            <select id="fin-extra-modo">
+              <option value="prazo" selected>Reduzir o prazo (parcela contratual mantida)</option>
+              <option value="parcela">Reduzir a parcela (prazo mantido)</option>
+            </select>
+            <p class="hint" id="fin-extra-hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="fin-results">
+        <div class="winner" id="fin-winner"></div>
+        <div class="sys-grid">
+          <article class="sys-card" id="sys-sac" aria-labelledby="sys-sac-title"></article>
+          <article class="sys-card" id="sys-price" aria-labelledby="sys-price-title"></article>
+        </div>
+
+        <section class="card" aria-labelledby="fin-chart-title">
+          <h2 id="fin-chart-title">Saldo devedor e parcelas ao longo do tempo</h2>
+          <p class="sub">Com a amortização extra incluída, se houver. Toque ou passe o mouse para ver os valores mês a mês.</p>
+          <div class="table-controls">
+            <span class="tc-label">Mostrar</span>
+            <div class="segmented" role="group" aria-label="Tipo de gráfico do financiamento">
+              <button type="button" id="fin-chart-saldo" aria-pressed="true">Saldo devedor</button>
+              <button type="button" id="fin-chart-parcelas" aria-pressed="false">Parcelas</button>
+            </div>
+          </div>
+          <div class="chart-box" id="fin-chart-box">
+            <div class="chart-tip" id="fin-chart-tip" role="status"></div>
+          </div>
+          <div class="chart-legend" id="fin-chart-legend"></div>
+        </section>
+
+        <section class="card" aria-labelledby="fin-table-title">
+          <h2 id="fin-table-title">Tabela de amortização</h2>
+          <p class="sub">Resumo anual por padrão; abra a visão mensal para conferir parcela a parcela. Valores em reais (R$); a amortização inclui o valor extra, quando houver.</p>
+          <div class="table-controls">
+            <span class="tc-label">Sistema</span>
+            <div class="segmented" role="group" aria-label="Sistema da tabela">
+              <button type="button" id="fin-table-sac" aria-pressed="true">SAC</button>
+              <button type="button" id="fin-table-price" aria-pressed="false">Price</button>
+            </div>
+            <span class="tc-label">Visão</span>
+            <div class="segmented" role="group" aria-label="Visão da tabela">
+              <button type="button" id="fin-table-anual" aria-pressed="true">Anual</button>
+              <button type="button" id="fin-table-mensal" aria-pressed="false">Mensal</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="amort" id="fin-table"></table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="two-cards">
+      <section class="card" aria-labelledby="contrato-title">
+        <h2 id="contrato-title">Qual é a taxa escondida no contrato?</h2>
+        <p class="sub">Você sabe quanto recebeu, quanto paga por mês e por quantos meses — mas a taxa anunciada nem sempre conta a história toda. Esta conta descobre a <strong>taxa efetiva</strong> embutida nas parcelas.</p>
+        <div class="two">
+          <div class="field">
+            <div class="label-row"><label for="ct-valor">Valor que você recebeu</label></div>
+            <div class="input-row"><span class="prefix">R$</span><input id="ct-valor" type="text" inputmode="decimal" value="50.000" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="ct-parcela">Valor da parcela</label></div>
+            <div class="input-row"><span class="prefix">R$</span><input id="ct-parcela" type="text" inputmode="decimal" value="1.650" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="label-row"><label for="ct-n">Número de parcelas</label></div>
+            <div class="input-row"><input id="ct-n" type="text" inputmode="decimal" value="48" autocomplete="off"><span class="suffix">meses</span></div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="ct-tarifas">Tarifas e seguros iniciais</label>
+              <details class="help"><summary aria-label="Sobre tarifas iniciais">?</summary>
+                <div class="help-body">Tudo que foi cobrado à vista ou descontado do valor liberado: taxa de abertura de crédito, avaliação, seguro pago adiantado. Entrando com esse valor, a página calcula também o <strong>CET aproximado</strong> — o custo efetivo total, que é o número que a regulação manda comparar entre propostas.</div>
+              </details>
+            </div>
+            <div class="input-row"><span class="prefix">R$</span><input id="ct-tarifas" type="text" inputmode="decimal" value="1.500" autocomplete="off"></div>
+          </div>
+        </div>
+        <div id="contrato-result"></div>
+        <p class="hint" style="color:var(--muted);font-size:.85rem;margin:14px 0 0">Em linguagem simples: a taxa efetiva é o “preço do dinheiro” que faz as parcelas valerem exatamente o que você recebeu. Se ela for maior que a taxa anunciada na proposta, a diferença está em tarifas, seguros ou juros capitalizados — e é esse número, o CET, que deve ser comparado entre bancos.</p>
+      </section>
+
+      <section class="card" aria-labelledby="propostas-title">
+        <h2 id="propostas-title">Comparador de propostas</h2>
+        <p class="sub">Duas ofertas para o mesmo valor, no sistema Price. Taxa menor nem sempre vence: tarifa inicial e seguro mensal entram na conta do custo total.</p>
+        <div class="field" style="max-width:320px">
+          <div class="label-row"><label for="prop-valor">Valor financiado (nas duas)</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="prop-valor" type="text" inputmode="decimal" value="200.000" autocomplete="off"></div>
+        </div>
+        <div class="prop-grid">
+          <article class="prop-card" id="prop-a-card">
+            <h3><span class="dot" style="background:var(--c-cdb)"></span>Proposta A</h3>
+            <div class="field">
+              <div class="label-row"><label for="pa-taxa">Taxa de juros</label></div>
+              <div class="input-row"><input id="pa-taxa" type="text" inputmode="decimal" value="0,85" autocomplete="off"><span class="suffix">% a.m.</span></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="pa-prazo">Prazo</label></div>
+              <div class="input-row"><input id="pa-prazo" type="text" inputmode="decimal" value="360" autocomplete="off"><span class="suffix">meses</span></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="pa-tarifa">Tarifas iniciais</label></div>
+              <div class="input-row"><span class="prefix">R$</span><input id="pa-tarifa" type="text" inputmode="decimal" value="2.000" autocomplete="off"></div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <div class="label-row"><label for="pa-seguro">Seguro mensal</label></div>
+              <div class="input-row"><span class="prefix">R$</span><input id="pa-seguro" type="text" inputmode="decimal" value="80" autocomplete="off"></div>
+            </div>
+            <div class="prop-result" id="pa-result"></div>
+          </article>
+          <article class="prop-card" id="prop-b-card">
+            <h3><span class="dot" style="background:var(--c-lci)"></span>Proposta B</h3>
+            <div class="field">
+              <div class="label-row"><label for="pb-taxa">Taxa de juros</label></div>
+              <div class="input-row"><input id="pb-taxa" type="text" inputmode="decimal" value="0,79" autocomplete="off"><span class="suffix">% a.m.</span></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="pb-prazo">Prazo</label></div>
+              <div class="input-row"><input id="pb-prazo" type="text" inputmode="decimal" value="360" autocomplete="off"><span class="suffix">meses</span></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="pb-tarifa">Tarifas iniciais</label></div>
+              <div class="input-row"><span class="prefix">R$</span><input id="pb-tarifa" type="text" inputmode="decimal" value="6.000" autocomplete="off"></div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <div class="label-row"><label for="pb-seguro">Seguro mensal</label></div>
+              <div class="input-row"><span class="prefix">R$</span><input id="pb-seguro" type="text" inputmode="decimal" value="120" autocomplete="off"></div>
+            </div>
+            <div class="prop-result" id="pb-result"></div>
+          </article>
+        </div>
+        <div id="propostas-result"></div>
+      </section>
+    </div>
+
+    <section class="card edu" aria-labelledby="fin-edu-title">
+      <h2 id="fin-edu-title">SAC ou Price: como decidir</h2>
+      <div class="edu-grid">
+        <div>
+          <h3>O SAC paga menos juros — cobrando mais no começo</h3>
+          <p>No SAC, a amortização (a parte da parcela que abate a dívida) é fixa, então os juros caem mês a mês e a parcela diminui. Na Price, a parcela é fixa: no começo ela é quase só juros e a dívida anda devagar. Com a mesma taxa e o mesmo prazo, o SAC sempre paga menos juros no total — em troca, exige uma primeira parcela maior, o que pode pesar na aprovação e no orçamento.</p>
+          <h3>Amortização extra: prazo ou parcela?</h3>
+          <p>Reduzir o <strong>prazo</strong> economiza mais juros, porque a dívida morre antes. Reduzir a <strong>parcela</strong> alivia o mês a mês e dá fôlego ao orçamento, mas mantém o prazo — e os juros correndo por mais tempo. Nos dois casos, cada real amortizado hoje é um real que deixa de render juros para o banco pelo resto do contrato.</p>
+        </div>
+        <div>
+          <h3>O que esta simulação não inclui</h3>
+          <p>Financiamentos reais têm correção do saldo (geralmente pela TR), seguros obrigatórios (MIP e DFI) que variam com idade e saldo, e taxa de administração mensal. Aqui a taxa é constante e os seguros só entram no comparador de propostas, como valor mensal fixo. Use os números para comparar sistemas e propostas entre si — o contrato final sempre merece leitura linha a linha, com o CET na mão.</p>
+          <p class="muted">Premissas: parcelas mensais vencendo um mês após a liberação; amortização extra paga junto com a parcela, direto no principal; sem correção monetária do saldo; arredondamentos de centavos podem gerar diferenças de poucos reais contra a tabela do banco.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= ABA COMO CALCULO ================= -->
+  <div role="tabpanel" id="panel-como-calculo" aria-labelledby="tab-como-calculo" hidden>
+    <section class="card edu" aria-labelledby="como-title" style="margin-top:14px">
+      <h2 id="como-title">Como calculo</h2>
+      <p class="sub" style="max-width:760px">Transparência é parte da ferramenta: aqui estão as fórmulas, as fontes oficiais e as simplificações assumidas. Tudo roda no seu navegador — nenhum dado da simulação sai da página, exceto quando você gera o link de compartilhamento, que carrega os valores na própria URL.</p>
+      <div class="edu-grid">
+        <div>
+          <h3>Juros compostos (investimentos)</h3>
+          <p>Taxas anuais viram mensais pela raiz duodécima, e cada aporte rende pelo tempo que ficou aplicado:</p>
+          <div class="formula">taxa mensal = (1 + taxa anual)^(1/12) − 1<br>saldo do aporte = aporte × (1 + taxa mensal)^(meses aplicados)</div>
+          <p>Cada aporte mensal é um “lote” com idade própria. Isso importa porque o imposto depende da idade de cada lote, não só do prazo total.</p>
+
+          <h3>IR regressivo, lote a lote</h3>
+          <p>O rendimento total é rateado entre os lotes proporcionalmente ao rendimento de cada um, e cada fatia paga a alíquota da sua idade:</p>
+          <table class="ir">
+            <thead><tr><th>Tempo aplicado</th><th>Alíquota</th></tr></thead>
+            <tbody>
+              <tr><td>Até 180 dias</td><td>22,5%</td></tr>
+              <tr><td>De 181 a 360 dias</td><td>20%</td></tr>
+              <tr><td>De 361 a 720 dias</td><td>17,5%</td></tr>
+              <tr><td>Acima de 720 dias</td><td>15%</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">Fundos de curto prazo param em 20%; fundo de ações paga 15% fixos; previdência VGBL regressiva vai de 35% a 10% conforme a idade de cada aporte. LCI/LCA e poupança são isentas para pessoa física.</p>
+
+          <h3>IOF nos primeiros 30 dias</h3>
+          <p>Sobre o rendimento de resgates em até 30 dias, pela tabela regressiva oficial: 96% no 1º dia, caindo até 3% no 29º e zero a partir do 30º. O IOF é descontado antes do IR, como na regra real.</p>
+
+          <h3>Come-cotas</h3>
+          <p>A cada 6 meses de aplicação, fundos de longo prazo antecipam 15% de IR sobre o rendimento do período (20% nos de curto prazo), reduzindo o saldo. No resgate, cobra-se só a diferença entre o IR devido pela tabela e o já antecipado:</p>
+          <div class="formula">IR no resgate = máx(0, IR devido pela tabela − come-cotas já pago)</div>
+          <p class="muted">Simplificação: na vida real o come-cotas cai no último dia útil de maio e novembro; aqui, a cada 6 meses contados da aplicação. O efeito econômico é o mesmo.</p>
+
+          <h3>Ganho real (acima do IPCA)</h3>
+          <p>Primeiro encontro a rentabilidade líquida equivalente ao ano — a taxa constante que, aplicada a cada aporte pelo seu tempo, reproduz o valor líquido final. Depois desconto a inflação pela relação de Fisher:</p>
+          <div class="formula">ganho real = (1 + rentabilidade líquida a.a.) / (1 + IPCA) − 1</div>
+          <p class="muted">O IPCA usado é o acumulado de 12 meses do Banco Central, como premissa de inflação futura. É editável: inflação passada não garante a futura.</p>
+
+          <h3>Meta: aporte necessário</h3>
+          <p>Não há fórmula fechada quando cada aporte tem alíquota própria de IR, então a página resolve por <strong>bisseção</strong>: testa um aporte, simula o produto inteiro com a tributação real, e ajusta para cima ou para baixo até o valor líquido bater a meta (precisão de centavos).</p>
+        </div>
+        <div>
+          <h3>SAC</h3>
+          <div class="formula">amortização = valor financiado / nº de meses<br>parcela do mês = amortização + saldo devedor × taxa mensal</div>
+          <p>A amortização é fixa; como o saldo cai, os juros e a parcela caem junto.</p>
+
+          <h3>Price</h3>
+          <div class="formula">parcela = P × i / (1 − (1 + i)^−n)</div>
+          <p>Onde <em>P</em> é o valor financiado, <em>i</em> a taxa mensal e <em>n</em> o número de meses. A parcela é fixa; no início, a maior parte dela é juros.</p>
+
+          <h3>Amortização extra</h3>
+          <p>O valor extra abate o principal junto com cada parcela. Em “reduzir prazo”, a parcela contratual (Price) ou a amortização contratual (SAC) é mantida e o contrato termina antes. Em “reduzir parcela”, a parcela contratual é recalculada a cada mês sobre o saldo e o prazo restante — por isso ela cai mês a mês enquanto o extra continuar.</p>
+
+          <h3>Taxa efetiva de um contrato</h3>
+          <p>Dado o valor recebido, a parcela e o prazo, a taxa efetiva é a que iguala o valor presente das parcelas ao valor recebido — a equação da anuidade:</p>
+          <div class="formula">valor recebido = parcela × (1 − (1 + i)^−n) / i</div>
+          <p>Resolvida numericamente por bisseção. O <strong>CET aproximado</strong> repete a conta tratando as tarifas iniciais como redução do valor recebido — é assim que elas encarecem o crédito mesmo sem aparecer na “taxa”.</p>
+
+          <h3>Fontes oficiais</h3>
+          <ul class="sources">
+            <li><a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json" target="_blank" rel="noopener">Banco Central — SGS 432</a>: meta da taxa Selic definida pelo Copom.</li>
+            <li><a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json" target="_blank" rel="noopener">Banco Central — SGS 4389</a>: CDI anualizado.</li>
+            <li><a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.226/dados/ultimos/1?formato=json" target="_blank" rel="noopener">Banco Central — SGS 226</a>: Taxa Referencial (TR) mensal.</li>
+            <li><a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json" target="_blank" rel="noopener">Banco Central — SGS 13522</a>: IPCA acumulado em 12 meses (IBGE).</li>
+            <li>Tabela regressiva de IR e tabela de IOF: regras da Receita Federal para aplicações financeiras de pessoa física.</li>
+            <li>Custódia da B3 no Tesouro Selic: 0,20% ao ano apenas sobre o saldo acima de R$ 10 mil.</li>
+          </ul>
+          <p class="muted">As taxas são buscadas no navegador ao abrir a página e ao tocar em “Atualizar taxas”. Sem conexão, a página usa valores de referência e avisa no topo; qualquer valor editado à mão é marcado como “manual”.</p>
+
+          <h3>Premissas e limitações</h3>
+          <ul>
+            <li>Taxas constantes durante todo o prazo — na vida real, Selic, CDI e IPCA mudam, e fundos oscilam (podem render negativo).</li>
+            <li>Capitalização mensal composta; aportes no início de cada mês; prazo convertido a 365 dias por ano.</li>
+            <li>Sem taxa de performance, carregamento, carências de LCI/LCA ou spreads de venda antecipada do Tesouro.</li>
+            <li>Financiamento sem correção do saldo (TR), com seguros apenas onde informados e taxa constante.</li>
+            <li>Resultados são estimativas educacionais, não recomendação de investimento nem proposta de crédito.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <div class="disclaimer">
     <b>Ferramenta educacional.</b> Esta página simula cenários com taxas constantes e regras simplificadas; ela não é recomendação de investimento nem considera seu perfil, liquidez, carências ou riscos de cada emissor e fundo. Rentabilidade passada ou simulada não garante rentabilidade futura.
   </div>
@@ -653,6 +1143,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var BRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   var BRL0 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+  var NUM2 = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
   var PCT = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
   var DIAS_POR_MES = 365/12;
 
@@ -694,14 +1185,18 @@
   var RATE_DEFS = {
     selic: { series:432,  input:"selic",   chip:"chip-selic", chipVal:"chip-selic-v", label:"Selic", unit:"% a.a.", decimals:2, min:0, max:100 },
     cdi:   { series:4389, input:"cdi",     chip:"chip-cdi",   chipVal:"chip-cdi-v",   label:"CDI",   unit:"% a.a.", decimals:2, min:0, max:100 },
-    tr:    { series:226,  input:"taxa-tr", chip:"chip-tr",    chipVal:"chip-tr-v",    label:"TR",    unit:"% a.m.", decimals:4, min:-1, max:5 }
+    tr:    { series:226,  input:"taxa-tr", chip:"chip-tr",    chipVal:"chip-tr-v",    label:"TR",    unit:"% a.m.", decimals:4, min:-1, max:5 },
+    ipca:  { series:13522,input:"ipca",    chip:"chip-ipca",  chipVal:"chip-ipca-v",  label:"IPCA 12 meses", unit:"% a.a.", decimals:2, min:-10, max:100 }
   };
   // source: "referencia" (fallback) | "bcb" | "manual"
   var rateMeta = {
     selic:{ source:"referencia", date:null },
     cdi:{ source:"referencia", date:null },
-    tr:{ source:"referencia", date:null }
+    tr:{ source:"referencia", date:null },
+    ipca:{ source:"referencia", date:null }
   };
+  // Taxas vindas de um link compartilhado não são sobrescritas pela busca no BCB.
+  var sharedRateKeys = {};
   var ratesLoading = false;
 
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
@@ -756,14 +1251,15 @@
     box.classList.toggle("ok", fromBcb.length > 0 && fallback.length === 0);
     if (ratesLoading){
       main.textContent = "Buscando as taxas no Banco Central…";
-      detail.textContent = "Consultando as séries oficiais do BCB (SGS 432, 4389 e 226).";
+      detail.textContent = "Consultando as séries oficiais do BCB (SGS 432, 4389, 226 e 13522).";
       return;
     }
-    if (fromBcb.length === 3){
+    if (fromBcb.length === 4){
       var refDate = rateMeta.cdi.date || rateMeta.selic.date || rateMeta.tr.date;
       main.textContent = "Taxas atualizadas em " + refDate + " · Fonte: Banco Central do Brasil";
       detail.textContent = "Selic meta de " + rateMeta.selic.date + " · CDI de " + rateMeta.cdi.date +
-        " · TR de " + rateMeta.tr.date + " (séries SGS 432, 4389 e 226). Você pode editar qualquer valor.";
+        " · TR de " + rateMeta.tr.date + " · IPCA 12 meses de " + rateMeta.ipca.date +
+        " (séries SGS 432, 4389, 226 e 13522). Você pode editar qualquer valor.";
     } else if (fromBcb.length > 0){
       main.textContent = "Parte das taxas veio do Banco Central";
       detail.textContent = fromBcb.map(function(k){ return RATE_DEFS[k].label + " de " + rateMeta[k].date; }).join(" · ") +
@@ -774,7 +1270,7 @@
       detail.textContent = "Toque em “Atualizar taxas” para voltar aos valores oficiais do Banco Central.";
     } else {
       main.textContent = "Valores de referência (sem conexão com o BCB)";
-      detail.textContent = "Selic e CDI de referência de 15/12/2026. Toque em “Atualizar taxas” para tentar buscar nas séries oficiais do Banco Central (SGS 432, 4389 e 226).";
+      detail.textContent = "Selic e CDI de referência de 15/12/2026 e IPCA 12 meses de referência de 01/11/2026. Toque em “Atualizar taxas” para tentar buscar nas séries oficiais do Banco Central (SGS 432, 4389, 226 e 13522).";
     }
     updateRateChips();
   }
@@ -790,7 +1286,7 @@
                                   function(){ return { key:key, ok:false }; });
     })).then(function(results){
       results.forEach(function(res){
-        if (!res.ok) return;
+        if (!res.ok || sharedRateKeys[res.key]) return;
         var def = RATE_DEFS[res.key];
         $(def.input).value = fmtInput(res.r.value, def.decimals);
         rateMeta[res.key] = { source:"bcb", date:res.r.date };
@@ -829,7 +1325,8 @@
       custodia: clamp(parseNum($("taxa-tesouro").value), 0, 5, 0.20) / 100,
       pctFundo: clamp(parseNum($("taxa-fundo").value), 0, 400, 100) / 100,
       adm: clamp(parseNum($("taxa-adm").value), 0, 20, 0.50) / 100,
-      tr: clamp(parseNum($("taxa-tr").value), -1, 5, 0) / 100
+      tr: clamp(parseNum($("taxa-tr").value), -1, 5, 0) / 100,
+      ipca: clamp(parseNum($("ipca").value), -10, 100, 4.82) / 100
     };
   }
 
@@ -973,6 +1470,37 @@
     return '<div><span class="d-l">' + label + '</span><span class="d-v num">' + value + '</span></div>';
   }
 
+  // Rentabilidade líquida real (% a.a.): taxa mensal constante que, aplicada
+  // a cada lote pelo seu tempo, reproduz o valor líquido (bisseção); depois
+  // desconta o IPCA pela relação de Fisher.
+  function realRateAA(liquido, inicial, aporte, T, ipca){
+    if (!(liquido > 0) || T <= 0) return NaN;
+    var lots = [{t:0, principal:inicial + aporte}];
+    for (var t = 1; t < T - 1e-9; t++) lots.push({t:t, principal:aporte});
+    var principal = 0;
+    lots.forEach(function(l){ principal += l.principal; });
+    if (principal <= 0) return NaN;
+    function fv(r){
+      var s = 0;
+      lots.forEach(function(l){ s += l.principal * Math.pow(1 + r, T - l.t); });
+      return s;
+    }
+    var lo = -0.9, hi = 1;
+    if (fv(lo) > liquido) return NaN;
+    for (var i = 0; i < 80; i++){
+      var mid = (lo + hi) / 2;
+      if (fv(mid) < liquido) lo = mid; else hi = mid;
+    }
+    var nominalAA = Math.pow(1 + (lo + hi) / 2, 12) - 1;
+    return ((1 + nominalAA) / (1 + ipca) - 1) * 100;
+  }
+  function realDetail(liquido, inicial, aporte, T, ipca){
+    var real = realRateAA(liquido, inicial, aporte, T, ipca);
+    if (!isFinite(real)) return detail("Ganho real líq. (acima do IPCA)", "—");
+    return detail("Ganho real líq. (acima do IPCA)",
+      (real >= 0 ? "+" : "") + PCT.format(real) + "% a.a.");
+  }
+
   function renderRendaFixa(){
     var p = readParams();
     $("poupanca-regra").textContent = p.selic > 0.085
@@ -991,7 +1519,8 @@
     $("winner").innerHTML = winnerHTML(winner, second, p, extra);
 
     $("rank-sub").textContent = "Resgate em " + prazoLabel(p) + " · total investido de " + BRL.format(winner.principal) +
-      " · CDI de " + PCT.format(p.cdi*100) + "% a.a. e Selic de " + PCT.format(p.selic*100) + "% a.a. constantes no período.";
+      " · CDI de " + PCT.format(p.cdi*100) + "% a.a. e Selic de " + PCT.format(p.selic*100) + "% a.a. constantes no período" +
+      " · ganho real calculado contra IPCA de " + PCT.format(p.ipca*100) + "% a.a.";
 
     $("rank-list").innerHTML = ranked.map(function(r, i){
       var details =
@@ -1002,6 +1531,7 @@
         (r.prod.id === "tesouro" ? detail("Custódia B3 no período",
           r.custodia > 0.005 ? "− " + BRL.format(r.custodia) : "R$ 0 (saldo até R$ 10 mil)") : "") +
         detail("Rentabilidade líquida", PCT.format(r.rentLiquida) + "%") +
+        realDetail(r.liquido, p.inicial, p.aporte, p.meses, p.ipca) +
         detail("Equivale a (% do CDI líq.)", PCT.format(r.eqCdi) + "%");
       var badges = r.prod.tax === "isento" ? '<span class="badge exempt">isento de IR</span>' : "";
       return rankRowHTML(r, i, winner, maxGanho, rateLabel(r.prod, p), details, badges);
@@ -1017,10 +1547,67 @@
       })};
     });
     renderChart("chart-box", "chart-tip", "chart-legend", series, times, T, p);
+    renderMeta(p);
+  }
+
+  /* ---------- meta / objetivo: aporte necessário por produto ---------- */
+  function renderMeta(p){
+    var meta = clamp(parseNum($("meta-valor").value), 0, 1e10, 100000);
+    var meses = Math.round(clamp(parseNum($("meta-prazo").value), 1, 360, 36));
+    var jaTenho = clamp(parseNum($("meta-inicial").value), 0, 1e10, 0);
+    var base = {};
+    Object.keys(p).forEach(function(k){ base[k] = p[k]; });
+    base.inicial = jaTenho; base.meses = meses;
+
+    var results = PRODUCTS.map(function(prod){
+      function liquidoCom(aporte){
+        var pp = {};
+        Object.keys(base).forEach(function(k){ pp[k] = base[k]; });
+        pp.aporte = aporte;
+        return simulate(prod, pp, meses).liquido;
+      }
+      var aporteNec = 0;
+      if (liquidoCom(0) < meta){
+        var lo = 0, hi = Math.max(meta, 1);
+        var guard = 0;
+        while (liquidoCom(hi) < meta && guard < 40){ hi *= 2; guard++; }
+        for (var i = 0; i < 55; i++){
+          var mid = (lo + hi) / 2;
+          if (liquidoCom(mid) < meta) lo = mid; else hi = mid;
+        }
+        aporteNec = hi;
+      }
+      var totalGuardado = jaTenho + aporteNec * meses;
+      return { prod: prod, aporte: aporteNec, totalGuardado: totalGuardado,
+               ganho: meta - totalGuardado };
+    });
+    var ranked = results.slice().sort(function(a,b){ return a.aporte - b.aporte; });
+    var winner = ranked[0];
+
+    $("meta-sub").textContent = "Para juntar " + BRL.format(meta) + " em " + prazoLabelMeses(meses) +
+      (jaTenho > 0 ? ", partindo de " + BRL.format(jaTenho) + " já guardados" : "") +
+      ", o menor aporte mensal é o de " + winner.prod.name + ": " + BRL.format(winner.aporte) + " por mês.";
+    $("meta-list").innerHTML = ranked.map(function(r, i){
+      var isW = i === 0;
+      return '<div class="meta-row">' +
+        '<div class="rank-pos' + (isW ? '" style="background:var(--accent);border-color:var(--accent);color:#fff' : '') + '" aria-label="' + (i+1) + 'º lugar">' + (i+1) + '</div>' +
+        '<div><div class="rank-head"><span class="dot" style="background:' + r.prod.color + '"></span>' +
+          '<span class="rank-name">' + r.prod.name + '</span>' +
+          (isW ? '<span class="badge">menor aporte</span>' : '') +
+        '</div><div class="rank-rate">' + rateLabel(r.prod, p) + '</div></div>' +
+        '<div class="m-aporte"><div class="l">Aporte mensal necessário</div>' +
+          '<div class="v num">' + (r.aporte > 0.005 ? BRL.format(r.aporte) : "R$ 0") + '</div></div>' +
+        '<div class="m-detail">Total guardado do bolso: <b class="num">' + BRL.format(r.totalGuardado) + '</b>' +
+          ' · os rendimentos líquidos completam <b class="num">' + BRL.format(Math.max(0, r.ganho)) + '</b>' +
+          (!isW && r.aporte > winner.aporte ? ' · ' + BRL.format(r.aporte - winner.aporte) + '/mês a mais que ' + winner.prod.name : '') +
+          (r.aporte <= 0.005 ? ' · o valor já guardado atinge a meta sozinho' : '') +
+        '</div></div>';
+    }).join("");
   }
 
   /* ---------- gráfico de linhas reutilizável ---------- */
-  function renderChart(boxId, tipId, legendId, series, times, T, p){
+  function renderChart(boxId, tipId, legendId, series, times, T, p, opts){
+    opts = opts || {};
     var W = 760, H = 320, mL = 82, mR = 16, mT = 14, mB = 36;
     var all = [];
     series.forEach(function(s){ all = all.concat(s.values); });
@@ -1086,7 +1673,7 @@
       var rows = series.map(function(s){
         return { name: s.prod.name, v: s.values[idx], color: s.prod.color };
       }).sort(function(a,b){ return b.v - a.v; });
-      tip.innerHTML = "<div style='opacity:.75;margin-bottom:2px'>Resgate em " + when + "</div>" +
+      tip.innerHTML = "<div style='opacity:.75;margin-bottom:2px'>" + (opts.whenPrefix || "Resgate em ") + when + "</div>" +
         rows.map(function(rw){
           return "<div><span style='display:inline-block;width:8px;height:8px;border-radius:50%;background:" + rw.color + ";margin-right:6px'></span>" +
                  rw.name + " <b>" + BRL.format(rw.v) + "</b></div>";
@@ -1199,7 +1786,7 @@
       inicial: clamp(parseNum($("f-inicial").value), 0, 1e9, 10000),
       aporte:  clamp(parseNum($("f-aporte").value), 0, 1e8, 0),
       meses: Math.round(clamp(parseNum($("f-prazo").value), 1, 360, 24)),
-      cdi: main.cdi, selic: main.selic
+      cdi: main.cdi, selic: main.selic, ipca: main.ipca
     };
   }
   function fundInputs(f){
@@ -1313,6 +1900,7 @@
         detail("IR pago" + (r.comeCotas > 0.005 ? " (come-cotas " + BRL.format(r.comeCotas) + ")" : ""),
                r.ir > 0.005 ? "− " + BRL.format(r.ir) : "R$ 0") +
         detail("Rentabilidade líquida", PCT.format(r.rentLiquida) + "%") +
+        realDetail(r.liquido, p.inicial, p.aporte, T, p.ipca) +
         detail("Equivale a (% do CDI líq.)", PCT.format(r.eqCdi) + "%");
       var badges = '<span class="badge risk">' + r.prod.risk + '</span>';
       return rankRowHTML(r, i, winner, maxGanho, fundRateLabel(r), details, badges);
@@ -1330,32 +1918,341 @@
     renderChart("f-chart-box", "f-chart-tip", "f-chart-legend", series, times, T, { unidade:"meses" });
   }
 
+  /* ============================================================
+     Aba Financiamento — SAC, Price, amortização extra,
+     taxa efetiva de contrato e comparador de propostas
+     ============================================================ */
+  var finChartMode = "saldo";       // "saldo" | "parcelas"
+  var finTableSystem = "sac";       // "sac" | "price"
+  var finTableView = "anual";       // "anual" | "mensal"
+
+  function pricePmt(P, n, i){
+    if (P <= 0 || n <= 0) return 0;
+    if (Math.abs(i) < 1e-12) return P / n;
+    return P * i / (1 - Math.pow(1 + i, -n));
+  }
+  function annualFromMonthly(i){ return (Math.pow(1 + i, 12) - 1) * 100; }
+
+  // Gera a tabela completa. extra: amortização extra mensal;
+  // mode "prazo": parcela/amortização contratual mantida, termina antes.
+  // mode "parcela": contratual recalculada a cada mês sobre o saldo e o
+  // prazo restante, então a parcela cai mês a mês.
+  function amortSchedule(system, P, n, i, extra, mode){
+    var rows = [];
+    if (P <= 0 || n <= 0) return rows;
+    var balance = P;
+    var baseAmort = P / n;
+    var basePmt = pricePmt(P, n, i);
+    for (var m = 1; m <= n + 1200 && balance > 0.005; m++){
+      var interest = balance * i;
+      var remaining = Math.max(1, n - m + 1);
+      var amortContr;
+      if (system === "sac"){
+        amortContr = (mode === "parcela" && extra > 0) ? balance / remaining : baseAmort;
+      } else {
+        var pmtContr = (mode === "parcela" && extra > 0) ? pricePmt(balance, remaining, i) : basePmt;
+        amortContr = pmtContr - interest;
+      }
+      var amortTotal = amortContr + extra;
+      var extraApplied = extra;
+      if (amortTotal >= balance){
+        amortTotal = balance;
+        extraApplied = Math.max(0, Math.min(extra, balance - Math.max(0, amortContr)));
+      }
+      var payment = interest + amortTotal;
+      balance = Math.max(0, balance - amortTotal);
+      rows.push({
+        m: m, payment: payment, interest: interest, amort: amortTotal,
+        contractual: interest + Math.min(amortContr, amortTotal),
+        extraApplied: extraApplied, balance: balance
+      });
+      if (balance <= 0.005) break;
+    }
+    return rows;
+  }
+  function scheduleSummary(rows, P){
+    var totalPago = 0, totalJuros = 0;
+    rows.forEach(function(r){ totalPago += r.payment; totalJuros += r.interest; });
+    return {
+      rows: rows, meses: rows.length, financiado: P,
+      primeira: rows.length ? rows[0].payment : 0,
+      primeiraContratual: rows.length ? rows[0].contractual : 0,
+      segundaContratual: rows.length > 1 ? rows[1].contractual : 0,
+      ultima: rows.length ? rows[rows.length - 1].payment : 0,
+      media: rows.length ? totalPago / rows.length : 0,
+      totalPago: totalPago, totalJuros: totalJuros
+    };
+  }
+  function stat(label, value, big){
+    return '<div class="stat' + (big ? ' big' : '') + '"><span class="s-l">' + label +
+      '</span><span class="s-v num">' + value + '</span></div>';
+  }
+
+  function readFinParams(){
+    var bem = clamp(parseNum($("fin-bem").value), 0, 1e10, 300000);
+    var entrada = clamp(parseNum($("fin-entrada").value), 0, 1e10, 0);
+    return {
+      bem: bem, entrada: Math.min(entrada, bem),
+      financiado: Math.max(0, bem - entrada),
+      prazo: Math.round(clamp(parseNum($("fin-prazo").value), 1, 600, 360)),
+      taxa: clamp(parseNum($("fin-taxa").value), 0, 20, 0.85) / 100,
+      extra: clamp(parseNum($("fin-extra").value), 0, 1e8, 0),
+      modo: $("fin-extra-modo").value
+    };
+  }
+
+  function sysCardHTML(system, name, desc, color, sum, sumSemExtra, p, isCheaper){
+    var html = '<h3 id="sys-' + system + '-title"><span class="dot" style="background:' + color + '"></span>' + name +
+      (isCheaper ? '<span class="badge">menos juros</span>' : '') + '</h3>' +
+      '<p class="sys-desc">' + desc + '</p>' +
+      '<div class="stat-grid">' +
+        stat("Valor financiado", BRL.format(sum.financiado)) +
+        stat("Prazo efetivo", sum.meses + (sum.meses === 1 ? " mês" : " meses")) +
+        stat("Primeira parcela" + (p.extra > 0 ? " (com o extra)" : ""), BRL.format(sum.primeira), true) +
+        stat("Última parcela", BRL.format(sum.ultima), true) +
+        stat("Parcela média", BRL.format(sum.media)) +
+        stat("Total pago", BRL.format(sum.totalPago)) +
+        stat("Total de juros", BRL.format(sum.totalJuros), true) +
+        stat("Custo sobre o financiado", sum.financiado > 0 ? PCT.format(sum.totalJuros / sum.financiado * 100) + "%" : "—") +
+      '</div>';
+    if (p.extra > 0){
+      var economia = sumSemExtra.totalJuros - sum.totalJuros;
+      var mesesCortados = sumSemExtra.meses - sum.meses;
+      html += '<div class="extra-box"><h4>Com amortização extra de ' + BRL.format(p.extra) + '/mês</h4>';
+      if (p.modo === "prazo"){
+        html += '<p>Você quita em <b>' + sum.meses + ' meses</b>' +
+          (mesesCortados > 0 ? ' — <span class="saving">' + mesesCortados + (mesesCortados === 1 ? " mês a menos" : " meses a menos") + '</span> que o prazo original' : '') +
+          '.</p>';
+      } else {
+        html += '<p>A parcela contratual cai para <b class="num">' + BRL.format(sum.segundaContratual) + '</b> já no 2º mês' +
+          ' (de ' + BRL.format(sumSemExtra.primeiraContratual) + ' sem o extra) e continua caindo enquanto você mantiver o extra' +
+          (mesesCortados > 0 ? '; o contrato ainda termina ' + mesesCortados + (mesesCortados === 1 ? " mês" : " meses") + ' antes' : '') +
+          '.</p>';
+      }
+      html += '<p>Economia total de juros: <span class="saving num">' + BRL.format(Math.max(0, economia)) + '</span>' +
+        ' (juros de ' + BRL.format(sumSemExtra.totalJuros) + ' sem extra → ' + BRL.format(sum.totalJuros) + ' com extra).</p></div>';
+    }
+    return html;
+  }
+
+  function renderFinanciamento(){
+    var p = readFinParams();
+    $("fin-financiado-hint").textContent = "Valor financiado: " + BRL.format(p.financiado) +
+      (p.bem > 0 ? " (" + PCT.format(p.financiado / p.bem * 100) + "% do bem)" : "") + ".";
+    $("fin-taxa-aa").textContent = "Equivale a " + PCT.format(annualFromMonthly(p.taxa)) + "% ao ano.";
+    $("fin-extra-hint").textContent = p.modo === "prazo"
+      ? "A parcela contratual continua a mesma e o contrato termina antes: é o modo que mais economiza juros."
+      : "A parcela contratual é recalculada a cada mês sobre o saldo restante: alivia o orçamento, economiza menos juros.";
+
+    var sac = scheduleSummary(amortSchedule("sac", p.financiado, p.prazo, p.taxa, p.extra, p.modo), p.financiado);
+    var price = scheduleSummary(amortSchedule("price", p.financiado, p.prazo, p.taxa, p.extra, p.modo), p.financiado);
+    var sacSem = scheduleSummary(amortSchedule("sac", p.financiado, p.prazo, p.taxa, 0, p.modo), p.financiado);
+    var priceSem = scheduleSummary(amortSchedule("price", p.financiado, p.prazo, p.taxa, 0, p.modo), p.financiado);
+
+    var cheaper = sac.totalJuros <= price.totalJuros ? "SAC" : "Price";
+    var diffJuros = Math.abs(sac.totalJuros - price.totalJuros);
+    var diffPrimeira = sac.primeira - price.primeira;
+    $("fin-winner").innerHTML =
+      '<div><div class="w-label">Menos juros no total</div><div class="w-name">' + cheaper + '</div></div>' +
+      '<div style="text-align:right"><div class="w-value num">' + BRL.format(diffJuros) + '</div>' +
+      '<div class="w-gain">de juros a menos que o outro sistema</div></div>' +
+      '<div class="w-detail">Financiando <b>' + BRL.format(p.financiado) + '</b> em até ' + p.prazo + ' meses a ' +
+      PCT.format(p.taxa * 100) + '% a.m. (' + PCT.format(annualFromMonthly(p.taxa)) + '% a.a.)' +
+      (p.extra > 0 ? ', com amortização extra de <b>' + BRL.format(p.extra) + '/mês</b> para ' +
+        (p.modo === "prazo" ? "reduzir o prazo" : "reduzir a parcela") : '') +
+      ', o SAC começa com parcela <b>' + BRL.format(Math.abs(diffPrimeira)) + '</b> ' +
+      (diffPrimeira >= 0 ? "maior" : "menor") + ' que a Price, mas a parcela dele cai todo mês — a da Price é fixa' +
+      (p.extra > 0 && p.modo === "parcela" ? " (sem contar o extra e o recálculo)" : "") + '.</div>';
+
+    $("sys-sac").className = "sys-card" + (cheaper === "SAC" ? " is-cheaper" : "");
+    $("sys-price").className = "sys-card" + (cheaper === "Price" ? " is-cheaper" : "");
+    $("sys-sac").innerHTML = sysCardHTML("sac", "SAC", "Amortização fixa: parcela começa maior e diminui todo mês.",
+      "var(--c-cdb)", sac, sacSem, p, cheaper === "SAC");
+    $("sys-price").innerHTML = sysCardHTML("price", "Price", "Parcela fixa: no começo, a maior parte dela é juros.",
+      "var(--c-lci)", price, priceSem, p, cheaper === "Price");
+
+    // gráfico: saldo devedor ou parcelas
+    var maxMeses = Math.max(sac.meses, price.meses, 1);
+    var steps = Math.min(maxMeses, 72);
+    var times = [];
+    for (var i = 0; i <= steps; i++) times.push(Math.round(maxMeses * i / steps));
+    times = times.filter(function(t, idx){ return idx === 0 || t > times[idx - 1]; });
+    function seriesValues(sum){
+      return times.map(function(t){
+        if (finChartMode === "saldo"){
+          if (t === 0) return p.financiado;
+          var row = sum.rows[Math.min(t, sum.rows.length) - 1];
+          return row ? row.balance : 0;
+        }
+        if (t === 0) return sum.rows.length ? sum.rows[0].payment : 0;
+        var r2 = sum.rows[Math.min(t, sum.rows.length) - 1];
+        return r2 ? r2.payment : 0;
+      });
+    }
+    var series = [
+      { prod: { name: "SAC", color: "var(--c-cdb)" }, values: seriesValues(sac) },
+      { prod: { name: "Price", color: "var(--c-lci)" }, values: seriesValues(price) }
+    ];
+    renderChart("fin-chart-box", "fin-chart-tip", "fin-chart-legend", series, times, maxMeses,
+      { unidade: "meses" }, { whenPrefix: finChartMode === "saldo" ? "Saldo após " : "Parcela em " });
+
+    // tabela de amortização
+    var chosen = finTableSystem === "sac" ? sac : price;
+    var head = '<thead><tr><th scope="col">' + (finTableView === "anual" ? "Ano" : "Mês") + '</th>' +
+      '<th scope="col">Parcela' + (finTableView === "anual" ? "s" : "") + '</th>' +
+      '<th scope="col">Juros</th><th scope="col">Amortização</th><th scope="col">Saldo devedor</th></tr></thead>';
+    var bodyRows = "";
+    if (finTableView === "mensal"){
+      bodyRows = chosen.rows.map(function(r){
+        return '<tr><td>' + r.m + '</td><td>' + NUM2.format(r.payment) + '</td><td>' +
+          NUM2.format(r.interest) + '</td><td>' + NUM2.format(r.amort) + '</td><td>' +
+          NUM2.format(r.balance) + '</td></tr>';
+      }).join("");
+    } else {
+      var years = {};
+      chosen.rows.forEach(function(r){
+        var y = Math.ceil(r.m / 12);
+        years[y] = years[y] || { payment: 0, interest: 0, amort: 0, balance: 0 };
+        years[y].payment += r.payment;
+        years[y].interest += r.interest;
+        years[y].amort += r.amort;
+        years[y].balance = r.balance;
+      });
+      bodyRows = Object.keys(years).map(function(y){
+        var a = years[y];
+        return '<tr><td>Ano ' + y + '</td><td>' + NUM2.format(a.payment) + '</td><td>' +
+          NUM2.format(a.interest) + '</td><td>' + NUM2.format(a.amort) + '</td><td>' +
+          NUM2.format(a.balance) + '</td></tr>';
+      }).join("");
+    }
+    $("fin-table").innerHTML = head + '<tbody>' + bodyRows + '</tbody>';
+
+    renderContrato();
+    renderPropostas();
+  }
+
+  // Taxa mensal que iguala o valor presente das parcelas ao valor recebido.
+  function effectiveRate(pv, pmt, n){
+    if (!(pv > 0) || !(pmt > 0) || !(n > 0)) return NaN;
+    if (pmt * n <= pv) return 0;
+    function pvAt(i){ return pmt * (1 - Math.pow(1 + i, -n)) / i; }
+    var lo = 1e-9, hi = 1;
+    while (pvAt(hi) > pv && hi < 100) hi *= 2;
+    for (var k = 0; k < 100; k++){
+      var mid = (lo + hi) / 2;
+      if (pvAt(mid) > pv) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function renderContrato(){
+    var valor = clamp(parseNum($("ct-valor").value), 0, 1e10, 50000);
+    var parcela = clamp(parseNum($("ct-parcela").value), 0, 1e9, 0);
+    var n = Math.round(clamp(parseNum($("ct-n").value), 1, 1200, 48));
+    var tarifas = clamp(parseNum($("ct-tarifas").value), 0, 1e9, 0);
+    var box = $("contrato-result");
+    if (valor <= 0 || parcela <= 0){
+      box.innerHTML = '<div class="result-strip"><p>Preencha o valor recebido e o valor da parcela para descobrir a taxa.</p></div>';
+      return;
+    }
+    var taxa = effectiveRate(valor, parcela, n);
+    var cet = tarifas > 0 && valor - tarifas > 0 ? effectiveRate(valor - tarifas, parcela, n) : taxa;
+    var totalPago = parcela * n + tarifas;
+    var custo = totalPago - valor;
+    if (parcela * n <= valor){
+      box.innerHTML = '<div class="result-strip"><div class="r-label">Taxa efetiva embutida</div>' +
+        '<div class="r-value num">0,00% a.m.</div>' +
+        '<p>As parcelas somam ' + BRL.format(parcela * n) + ', menos que os ' + BRL.format(valor) +
+        ' recebidos — confira os valores: em condições normais, a soma das parcelas supera o valor financiado.</p></div>';
+      return;
+    }
+    box.innerHTML = '<div class="result-strip">' +
+      '<div class="r-label">Taxa efetiva embutida nas parcelas</div>' +
+      '<div class="r-value num">' + PCT.format(taxa * 100) + '% a.m.</div>' +
+      '<p>Equivale a <b class="num">' + PCT.format(annualFromMonthly(taxa)) + '% ao ano</b>.' +
+      (tarifas > 0
+        ? ' Incluindo as tarifas iniciais de ' + BRL.format(tarifas) + ', o <b>CET aproximado</b> sobe para <b class="num">' +
+          PCT.format(cet * 100) + '% a.m.</b> (' + PCT.format(annualFromMonthly(cet)) + '% a.a.) — é esse o número para comparar propostas.'
+        : ' Sem tarifas iniciais informadas, o CET é a própria taxa efetiva.') +
+      '</p><p>Total pago: <b class="num">' + BRL.format(totalPago) + '</b> (' + n + ' parcelas de ' + BRL.format(parcela) +
+      (tarifas > 0 ? ' + tarifas' : '') + ') · custo total do crédito: <b class="num">' + BRL.format(custo) + '</b>' +
+      ' sobre os ' + BRL.format(valor) + ' recebidos.</p></div>';
+  }
+
+  function proposalCalc(prefix, valor){
+    var taxa = clamp(parseNum($(prefix + "-taxa").value), 0, 20, 0) / 100;
+    var prazo = Math.round(clamp(parseNum($(prefix + "-prazo").value), 1, 600, 360));
+    var tarifa = clamp(parseNum($(prefix + "-tarifa").value), 0, 1e9, 0);
+    var seguro = clamp(parseNum($(prefix + "-seguro").value), 0, 1e8, 0);
+    var pmt = pricePmt(valor, prazo, taxa);
+    var total = pmt * prazo + seguro * prazo + tarifa;
+    var cet = valor - tarifa > 0 ? effectiveRate(valor - tarifa, pmt + seguro, prazo) : NaN;
+    return { taxa: taxa, prazo: prazo, tarifa: tarifa, seguro: seguro, pmt: pmt,
+             mensal: pmt + seguro, total: total, custo: total - valor, cet: cet };
+  }
+  function proposalHTML(r, isCheaper){
+    return '<div class="stat-grid">' +
+      stat("Parcela (Price)", BRL.format(r.pmt)) +
+      stat("Parcela + seguro", BRL.format(r.mensal)) +
+      stat("Custo total", BRL.format(r.total), true) +
+      stat("Juros + tarifas + seguros", BRL.format(r.custo)) +
+      stat("CET aproximado", isFinite(r.cet) ? PCT.format(r.cet * 100) + "% a.m." : "—") +
+      stat("CET ao ano", isFinite(r.cet) ? PCT.format(annualFromMonthly(r.cet)) + "% a.a." : "—") +
+      '</div>' + (isCheaper ? '<p style="margin:12px 0 0"><span class="badge">mais barata</span></p>' : '');
+  }
+  function renderPropostas(){
+    var valor = clamp(parseNum($("prop-valor").value), 0, 1e10, 200000);
+    var a = proposalCalc("pa", valor);
+    var b = proposalCalc("pb", valor);
+    var aCheaper = a.total <= b.total;
+    $("pa-result").innerHTML = proposalHTML(a, aCheaper);
+    $("pb-result").innerHTML = proposalHTML(b, !aCheaper);
+    $("prop-a-card").className = "prop-card" + (aCheaper ? " is-cheaper" : "");
+    $("prop-b-card").className = "prop-card" + (!aCheaper ? " is-cheaper" : "");
+    var diff = Math.abs(a.total - b.total);
+    $("propostas-result").innerHTML = '<div class="result-strip">' +
+      '<div class="r-label">Veredito pelo custo total</div>' +
+      '<div class="r-value">Proposta ' + (aCheaper ? "A" : "B") + ' sai ' + BRL.format(diff) + ' mais barata</div>' +
+      '<p>Financiando ' + BRL.format(valor) + ', a proposta A custa ' + BRL.format(a.total) +
+      ' no total e a B, ' + BRL.format(b.total) +
+      ' — já somados juros, tarifas iniciais e seguros mensais. Compare sempre o custo total (e o CET), nunca só a taxa anunciada ou o valor da parcela.</p></div>';
+  }
+
   function renderAll(){
     renderRendaFixa();
     renderFundos();
+    renderFinanciamento();
     updateRateChips();
   }
 
   /* ============================================================
      Abas
      ============================================================ */
-  var tabs = [$("tab-renda-fixa"), $("tab-fundos")];
-  var panels = [$("panel-renda-fixa"), $("panel-fundos")];
+  var tabs = [$("tab-renda-fixa"), $("tab-fundos"), $("tab-financiamento"), $("tab-como-calculo")];
+  var panels = [$("panel-renda-fixa"), $("panel-fundos"), $("panel-financiamento"), $("panel-como-calculo")];
+  var TAB_KEYS = ["renda-fixa", "fundos", "financiamento", "como-calculo"];
+  var activeTab = 0;
   function selectTab(idx, focus){
+    activeTab = idx;
     tabs.forEach(function(tab, i){
       tab.setAttribute("aria-selected", i === idx ? "true" : "false");
       tab.tabIndex = i === idx ? 0 : -1;
       panels[i].hidden = i !== idx;
     });
     if (focus) tabs[idx].focus();
-    if (idx === 1) renderFundos(); else renderRendaFixa();
+    if (idx === 0) renderRendaFixa();
+    else if (idx === 1) renderFundos();
+    else if (idx === 2) renderFinanciamento();
   }
   tabs.forEach(function(tab, i){
     tab.addEventListener("click", function(){ selectTab(i, false); });
     tab.addEventListener("keydown", function(e){
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End"){
         e.preventDefault();
-        selectTab((i + 1) % tabs.length, true);
+        var next = e.key === "Home" ? 0
+                 : e.key === "End" ? tabs.length - 1
+                 : (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        selectTab(next, true);
       }
     });
   });
@@ -1363,8 +2260,8 @@
   /* ============================================================
      Controles — renda fixa
      ============================================================ */
-  var rateInputToKey = { "selic":"selic", "cdi":"cdi", "taxa-tr":"tr" };
-  var mainIds = ["inicial","aporte","prazo","prazo-unidade","cdi","selic",
+  var rateInputToKey = { "selic":"selic", "cdi":"cdi", "taxa-tr":"tr", "ipca":"ipca" };
+  var mainIds = ["inicial","aporte","prazo","prazo-unidade","cdi","selic","ipca",
                  "taxa-cdb","taxa-lci","taxa-tesouro","taxa-fundo","taxa-adm","taxa-tr"];
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-preset]"));
   function clearPresets(){ presetBtns.forEach(function(b){ b.removeAttribute("aria-pressed"); }); }
@@ -1409,7 +2306,13 @@
       renderAll();
     });
   });
-  $("btn-refresh-rates").addEventListener("click", fetchRates);
+  $("btn-refresh-rates").addEventListener("click", function(){
+    sharedRateKeys = {};
+    fetchRates();
+  });
+  ["meta-valor","meta-prazo","meta-inicial"].forEach(function(id){
+    $(id).addEventListener("input", renderRendaFixa);
+  });
 
   /* ============================================================
      Controles — fundos
@@ -1451,6 +2354,155 @@
     renderFundos();
   });
 
+  /* ============================================================
+     Controles — financiamento, contrato e propostas
+     ============================================================ */
+  var finPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-finpreset]"));
+  function clearFinPresets(){ finPresetBtns.forEach(function(b){ b.removeAttribute("aria-pressed"); }); }
+  ["fin-bem","fin-entrada","fin-prazo","fin-taxa","fin-extra","fin-extra-modo",
+   "ct-valor","ct-parcela","ct-n","ct-tarifas",
+   "prop-valor","pa-taxa","pa-prazo","pa-tarifa","pa-seguro",
+   "pb-taxa","pb-prazo","pb-tarifa","pb-seguro"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "fin-prazo") clearFinPresets();
+      renderFinanciamento();
+    });
+    $(id).addEventListener("change", renderFinanciamento);
+  });
+  finPresetBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("fin-prazo").value = btn.getAttribute("data-finpreset");
+      clearFinPresets();
+      btn.setAttribute("aria-pressed", "true");
+      renderFinanciamento();
+    });
+  });
+  function segmentedPair(idA, idB, onPick){
+    $(idA).addEventListener("click", function(){
+      $(idA).setAttribute("aria-pressed", "true");
+      $(idB).setAttribute("aria-pressed", "false");
+      onPick(true);
+    });
+    $(idB).addEventListener("click", function(){
+      $(idB).setAttribute("aria-pressed", "true");
+      $(idA).setAttribute("aria-pressed", "false");
+      onPick(false);
+    });
+  }
+  segmentedPair("fin-chart-saldo", "fin-chart-parcelas", function(isSaldo){
+    finChartMode = isSaldo ? "saldo" : "parcelas";
+    renderFinanciamento();
+  });
+  segmentedPair("fin-table-sac", "fin-table-price", function(isSac){
+    finTableSystem = isSac ? "sac" : "price";
+    renderFinanciamento();
+  });
+  segmentedPair("fin-table-anual", "fin-table-mensal", function(isAnual){
+    finTableView = isAnual ? "anual" : "mensal";
+    renderFinanciamento();
+  });
+
+  /* ============================================================
+     Compartilhar simulação (parâmetros na URL) e imprimir
+     ============================================================ */
+  var SHARE_BASE = "https://koddin.github.io/comparador-de-investimentos/";
+  function shareableFields(){
+    return Array.prototype.slice.call(
+      document.querySelectorAll("input[id], select[id]")
+    ).filter(function(el){
+      return el.type !== "range" && el.id !== "share-link";
+    });
+  }
+  function buildShareLink(){
+    var params = new URLSearchParams();
+    params.set("aba", TAB_KEYS[activeTab]);
+    shareableFields().forEach(function(el){
+      if (el.value !== "") params.set(el.id, el.value);
+    });
+    return SHARE_BASE + "?" + params.toString();
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error("copy falhou"));
+    });
+  }
+  $("btn-share").addEventListener("click", function(){
+    var link = buildShareLink();
+    var box = $("share-box");
+    box.hidden = false;
+    $("share-link").value = link;
+    copyText(link).then(function(){
+      $("share-status").innerHTML = "<strong>Link copiado.</strong> Quem abrir vê exatamente estes valores preenchidos — é só colar no WhatsApp, no e-mail ou no LinkedIn.";
+    }, function(){
+      $("share-status").innerHTML = "<strong>Link da sua simulação pronto.</strong> Selecione o endereço abaixo e copie manualmente.";
+      $("share-link").select();
+    });
+  });
+  $("btn-copy-share").addEventListener("click", function(){
+    copyText($("share-link").value).then(function(){
+      $("share-status").innerHTML = "<strong>Link copiado.</strong> Quem abrir vê exatamente estes valores preenchidos.";
+    }, function(){
+      $("share-link").select();
+    });
+  });
+  function updatePrintMeta(){
+    var now = new Date();
+    var data = pad2(now.getDate()) + "/" + pad2(now.getMonth() + 1) + "/" + now.getFullYear();
+    $("print-meta").textContent = "Giovane Amaral · Finanças · Marketing · Tecnologia — simulação gerada em " + data +
+      " · koddin.github.io/comparador-de-investimentos";
+  }
+  $("btn-print").addEventListener("click", function(){
+    updatePrintMeta();
+    renderAll();
+    window.print();
+  });
+  window.addEventListener("beforeprint", updatePrintMeta);
+
+  // Ao abrir com parâmetros na URL, preenche os campos da simulação.
+  function applyShareParams(){
+    var params;
+    try { params = new URLSearchParams(window.location.search); }
+    catch (e) { return 0; }
+    if (!params || ![...params.keys()].length) return 0;
+    var applied = 0;
+    shareableFields().forEach(function(el){
+      if (params.has(el.id)){
+        el.value = params.get(el.id);
+        applied++;
+      }
+    });
+    Object.keys(rateInputToKey).forEach(function(inputId){
+      if (params.has(inputId)){
+        var key = rateInputToKey[inputId];
+        rateMeta[key] = { source: "manual", date: null };
+        sharedRateKeys[key] = true;
+      }
+    });
+    if ($("prazo-unidade").value === "meses"){
+      var v = parseNum($("prazo").value);
+      if (isFinite(v)) $("prazo-range").value = Math.min(120, Math.max(1, v));
+    }
+    var fv = parseNum($("f-prazo").value);
+    if (isFinite(fv)) $("f-prazo-range").value = Math.min(180, Math.max(1, fv));
+    clearPresets(); clearFPresets(); clearFinPresets();
+    var aba = params.get("aba");
+    var idx = TAB_KEYS.indexOf(aba);
+    if (idx > 0) selectTab(idx, false);
+    return applied;
+  }
+
   /* Formatação amigável ao sair do campo */
   function formatOnBlur(id, decimals){
     var el = $(id);
@@ -1460,8 +2512,10 @@
       if (isFinite(v)) el.value = fmtInput(v, decimals);
     });
   }
-  ["inicial","aporte","f-inicial","f-aporte"].forEach(function(id){ formatOnBlur(id, 0); });
-  ["cdi","selic","taxa-tesouro","taxa-adm"].forEach(function(id){ formatOnBlur(id, 2); });
+  ["inicial","aporte","f-inicial","f-aporte","meta-valor","meta-inicial",
+   "fin-bem","fin-entrada","fin-extra","ct-valor","ct-parcela","ct-tarifas",
+   "prop-valor","pa-tarifa","pa-seguro","pb-tarifa","pb-seguro"].forEach(function(id){ formatOnBlur(id, 0); });
+  ["cdi","selic","ipca","taxa-tesouro","taxa-adm","fin-taxa","pa-taxa","pb-taxa"].forEach(function(id){ formatOnBlur(id, 2); });
   formatOnBlur("taxa-tr", 4);
 
   /* ---------- início ---------- */
@@ -1472,6 +2526,7 @@
       formatOnBlur(id, 2);
     });
   });
+  applyShareParams();
   updateRateStatus();
   renderAll();
   fetchRates();
