@@ -1,6 +1,6 @@
 # Comparador de Investimentos — Finança em Código
 
-Ferramenta web da **Finança em Código** ([@financaemcodigo](https://www.instagram.com/financaemcodigo/)) para comparar investimentos brasileiros de renda fixa e fundos pelo **que sobra depois do imposto de renda** — porque é o valor que efetivamente fica com o investidor. A conta é aberta: premissas, fórmulas e fontes oficiais ficam na tela. Inclui ainda uma caixa de ferramentas de **crédito**: financiamento (SAC x Price, amortização extra e taxa efetiva de contrato) e **consórcio x financiamento**.
+Ferramenta web da **Finança em Código** ([@financaemcodigo](https://www.instagram.com/financaemcodigo/)) para comparar investimentos brasileiros de renda fixa e fundos pelo **que sobra depois do imposto de renda** — porque é o valor que efetivamente fica com o investidor. A conta é aberta: premissas, fórmulas e fontes oficiais ficam na tela. Inclui ainda uma caixa de ferramentas de **crédito**: financiamento (SAC x Price, amortização extra e taxa efetiva de contrato), **consórcio x financiamento** e uma curadoria de **cursos gratuitos** de finanças e investimentos.
 
 🔗 **Demo ao vivo:** https://koddin.github.io/comparador-de-investimentos/
 
@@ -24,6 +24,9 @@ Compara **renda fixa longo prazo, renda fixa curto prazo, multimercado, ações,
 - **Reajuste anual do grupo** (INCC, IPCA, IGP-M, preço do bem…) aplicado à carta e às parcelas, com parcela inicial, do ano da contemplação suposta e final
 - Cenário de **contemplação** (sorteio/lance, sem data garantida) e **lance** livre ou embutido, com crédito liberado e parcela recalculada
 - Gráfico de parcelas, tabela ano a ano e decomposição do total pago (fundo comum × taxas)
+
+### Cursos grátis
+Curadoria educativa de cursos online gratuitos de instituições como ANBIMA, B3 Educação, ENAP/Escola Virtual de Governo, Fundação Bradesco e Senac, organizados em trilhas ("Comece por aqui", "Renda fixa na prática" e "Para ir além"), com carga horária, nível, certificado e link oficial. Sem afiliados, sem patrocínio e sem recomendação personalizada; gratuidade e links conferidos em 22/12/2026, podendo mudar.
 
 ### Tributação modelada com fidelidade
 - **IR regressivo** (22,5% → 20% → 17,5% → 15%), calculado por lote de aporte

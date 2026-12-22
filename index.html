@@ -7,19 +7,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318163D'/%3E%3Cg fill='none' stroke='%23FEE400' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16 10 32l12 16'/%3E%3Cpath d='M42 16l12 16-12 16'/%3E%3Cpath d='M37 13 27 51'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#18163D">
 <title>Comparador de Investimentos — Finança em Código</title>
-<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, simule financiamentos SAC e Price, compare consórcio com financiamento e descubra a taxa efetiva de um contrato, com taxas oficiais do Banco Central.">
+<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, simule financiamentos SAC e Price, compare consórcio com financiamento, descubra a taxa efetiva de um contrato e veja cursos gratuitos de finanças, com taxas oficiais do Banco Central.">
 <link rel="canonical" href="https://koddin.github.io/comparador-de-investimentos/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Finança em Código">
 <meta property="og:title" content="Comparador de Investimentos — rendimento líquido de IR">
-<meta property="og:description" content="CDB, LCI/LCA, Tesouro Selic, fundos e poupança pelo que sobra depois do IR — e financiamento SAC x Price, consórcio x financiamento, amortização extra e taxa efetiva de contrato. Taxas oficiais do Banco Central em tempo real.">
+<meta property="og:description" content="CDB, LCI/LCA, Tesouro Selic, fundos e poupança pelo que sobra depois do IR — e financiamento SAC x Price, consórcio x financiamento, amortização extra, taxa efetiva de contrato e cursos grátis. Taxas oficiais do Banco Central em tempo real.">
 <meta property="og:url" content="https://koddin.github.io/comparador-de-investimentos/">
 <meta property="og:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
 <meta property="og:image:alt" content="Comparador de Investimentos da Finança em Código — quanto sobra depois do imposto de renda">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Comparador de Investimentos — rendimento líquido de IR">
-<meta name="twitter:description" content="Compare investimentos pelo valor líquido de IR, simule financiamento SAC x Price e consórcio x financiamento, com taxas oficiais do Banco Central.">
+<meta name="twitter:description" content="Compare investimentos pelo valor líquido de IR, simule financiamento SAC x Price e consórcio x financiamento e veja cursos gratuitos de finanças, com taxas oficiais do Banco Central.">
 <meta name="twitter:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,7 +138,7 @@
     background:color-mix(in srgb, var(--bg) 90%, transparent);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   }
-  .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:880px}
+  .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:980px}
   .tabs button{
     flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--muted);
     font:inherit;font-weight:600;font-size:.98rem;cursor:pointer;padding:8px 10px;
@@ -454,6 +454,41 @@
     .meta-row .m-detail{grid-column:2}
   }
 
+
+  /* ---------- cursos grátis ---------- */
+  .courses-hero{margin-top:14px;background:var(--winner-bg);color:var(--winner-ink);border:1.5px solid var(--yellow);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .courses-hero .eyebrow{color:var(--yellow)}
+  .courses-hero .eyebrow .slashes{color:var(--yellow)}
+  .courses-hero h2{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;color:#fff}
+  .courses-hero p{margin:0;max-width:820px;color:#D9D9E8}
+  .courses-hero p b{color:#fff}
+  .courses-seal{margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.03em;color:var(--nevoa)}
+  .courses-seal .check{color:#2EE59D;font-weight:700}
+  .course-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .course-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+  .course-nav a:hover{background:var(--surface2)}
+  .course-track{margin-top:22px}
+  .course-track-head{margin:0 0 14px}
+  .course-track-head h3{margin:0 0 4px;font-size:1.28rem}
+  .course-track-head p{margin:0;color:var(--muted);font-size:.93rem;max-width:760px}
+  .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:820px){.course-grid{grid-template-columns:1fr}}
+  .course-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .course-card.is-featured{border:1.5px solid var(--yellow)}
+  .course-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .course-inst{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .course-free{background:var(--yellow);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .course-card h4{margin:0;font-family:"Sora",sans-serif;font-size:1.12rem;line-height:1.3}
+  .course-card .learn{margin:0;color:var(--muted);font-size:.94rem}
+  .course-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .course-meta span{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:600}
+  .course-rating{margin:0;font-size:.88rem;color:var(--muted)}
+  .course-rating b{color:var(--ink)}
+  .course-link{margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--navy);color:var(--paper);font-weight:800;text-decoration:none;padding:10px 18px}
+  .course-link:hover{background:var(--navy-surface)}
+  @media (prefers-color-scheme:dark){.course-link{background:var(--yellow);color:var(--navy)}.course-link:hover{background:#FFE94D}}
+  .courses-note{margin-top:22px}
+
   /* ---------- como calculo ---------- */
   .formula{
     background:var(--navy);color:var(--paper);border:1px solid var(--navy-border);border-radius:14px;
@@ -566,7 +601,14 @@
     .winner .w-detail,.result-strip p{color:#33334A}
     .winner .w-detail b,.result-strip p b{color:#12102B}
     .formula{background:#F4F4EE;color:#12102B;border-color:#C9C9BE}
-    .rank-row,.meta-row{break-inside:avoid}
+    .rank-row,.meta-row,.course-card{break-inside:avoid}
+    .course-nav{display:none !important}
+    .courses-hero{background:#fff;color:#12102B}
+    .courses-hero h2{color:#12102B}
+    .courses-hero p{color:#33334A}
+    .courses-hero p b{color:#12102B}
+    .course-link{background:#fff;color:#12102B;border:1.5px solid #12102B}
+    .course-link::after{content:attr(href);font-size:9px;font-weight:400;overflow-wrap:anywhere}
     .table-scroll{max-height:none;overflow:visible}
     a{color:#12102B;text-decoration:none}
     footer{margin-top:18px}
@@ -601,7 +643,7 @@
 
     <p class="eyebrow"><span class="slashes">//</span> ferramenta da casa</p>
     <h1>Comparador de Investimentos<span class="cursor-bloco" aria-hidden="true"></span></h1>
-    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <span class="marca-texto">depois do imposto</span>, não pela taxa anunciada. A gente mostra a conta aberta, com as premissas na tela. E, nas abas de crédito, SAC x Price, consórcio x financiamento e a taxa real escondida num contrato.</p>
+    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <span class="marca-texto">depois do imposto</span>, não pela taxa anunciada. A gente mostra a conta aberta, com as premissas na tela. E, nas abas de crédito, SAC x Price, consórcio x financiamento e a taxa real escondida num contrato — além de uma curadoria de cursos grátis para estudar sem cair em pegadinha.</p>
 
     <div class="rate-chips" aria-label="Taxas de referência">
       <span class="chip" id="chip-selic">Selic <b id="chip-selic-v">13,75% a.a.</b><span class="manual-tag">manual</span></span>
@@ -629,6 +671,7 @@
       <button type="button" role="tab" id="tab-fundos" aria-controls="panel-fundos" aria-selected="false" tabindex="-1">Fundos</button>
       <button type="button" role="tab" id="tab-financiamento" aria-controls="panel-financiamento" aria-selected="false" tabindex="-1">Financiamento</button>
       <button type="button" role="tab" id="tab-consorcio" aria-controls="panel-consorcio" aria-selected="false" tabindex="-1">Consórcio</button>
+      <button type="button" role="tab" id="tab-cursos" aria-controls="panel-cursos" aria-selected="false" tabindex="-1">Cursos grátis</button>
       <button type="button" role="tab" id="tab-como-calculo" aria-controls="panel-como-calculo" aria-selected="false" tabindex="-1">Como calculo</button>
     </div>
   </div>
@@ -1354,6 +1397,153 @@
         </div>
       </div>
     </section>
+  </div>
+
+
+  <!-- ================= ABA CURSOS GRÁTIS ================= -->
+  <div role="tabpanel" id="panel-cursos" aria-labelledby="tab-cursos" hidden>
+    <section class="courses-hero" aria-labelledby="cursos-title">
+      <p class="eyebrow"><span class="slashes">//</span> estudar sem pagar</p>
+      <h2 id="cursos-title">Cursos grátis, sem pegadinha</h2>
+      <p>Selecionamos cursos <b>online e gratuitos</b> de instituições sérias para quem já juntou um dinheiro e quer aplicar com mais segurança. Nada de “grátis só no primeiro módulo”: quando a página oficial não confirmava a gratuidade, o curso ficou fora. Alguns pedem apenas um cadastro gratuito na plataforma.</p>
+      <p class="courses-seal"><span class="check">✓</span> links conferidos em 22/12/2026 · gratuidade e disponibilidade podem mudar</p>
+    </section>
+
+    <nav class="course-nav" aria-label="Trilhas de cursos">
+      <a href="#trilha-comece">Comece por aqui</a>
+      <a href="#trilha-renda-fixa">Renda fixa na prática</a>
+      <a href="#trilha-adiante">Para ir além</a>
+    </nav>
+
+    <section class="course-track" id="trilha-comece" aria-labelledby="trilha-comece-title">
+      <div class="course-track-head">
+        <p class="eyebrow"><span class="slashes">//</span> trilha 01</p>
+        <h3 id="trilha-comece-title">Comece por aqui</h3>
+        <p>Fundamentos para organizar o dinheiro, entender risco e retorno e parar de escolher investimento só pela taxa anunciada.</p>
+      </div>
+      <div class="course-grid">
+          <article class="course-card is-featured">
+            <div class="course-top"><span class="course-inst">B3 Educação</span><span class="course-free">Grátis</span></div>
+            <h4>Comece por aqui: para investir</h4>
+            <p class="learn">Fundamentos do mercado de capitais, renda fixa e renda variável, diversificação e planejamento por objetivos.</p>
+            <div class="course-meta"><span>3 horas</span><span>Iniciante</span><span>Online</span><span>Certificado: sim, de participação</span></div>
+            
+            <a class="course-link" href="https://edu.b3.com.br/w/comece-por-aqui-para-investir-curso" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card is-featured">
+            <div class="course-top"><span class="course-inst">ENAP · Escola Virtual de Governo</span><span class="course-free">Grátis</span></div>
+            <h4>Gestão de Finanças Pessoais</h4>
+            <p class="learn">Orçamento pessoal e familiar, crédito e dívidas, consumo planejado, poupança, investimento e proteção financeira.</p>
+            <div class="course-meta"><span>20 horas</span><span>Iniciante</span><span>Online</span><span>Certificado: sim</span></div>
+            <p class="course-rating"><b>4,9/5</b> em 243 avaliações na plataforma.</p>
+            <a class="course-link" href="https://www.escolavirtual.gov.br/curso/170" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">Fundação Bradesco · Escola Virtual</span><span class="course-free">Grátis</span></div>
+            <h4>Educação Financeira</h4>
+            <p class="learn">Perfil financeiro, análise e controle dos gastos e conceitos básicos de investimentos, em um curso curto e direto.</p>
+            <div class="course-meta"><span>4 horas</span><span>Iniciante</span><span>Online</span><span>Certificado: sim</span></div>
+            
+            <a class="course-link" href="https://www.ev.org.br/cursos/educacao-financeira" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">Senac · Orango</span><span class="course-free">Grátis</span></div>
+            <h4>Gestão financeira inteligente com IA</h4>
+            <p class="learn">Fluxo de caixa, demonstrativo simples e ferramentas de automação para organizar as finanças com apoio de tecnologia.</p>
+            <div class="course-meta"><span>4 horas</span><span>Iniciante</span><span>Online</span><span>Certificado: sim, Senac</span></div>
+            
+            <a class="course-link" href="https://orango.senac.br/inicio/cursos/gestao-financeira-inteligente-com-ia/" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+      </div>
+    </section>
+
+    <section class="course-track" id="trilha-renda-fixa" aria-labelledby="trilha-renda-fixa-title">
+      <div class="course-track-head">
+        <p class="eyebrow"><span class="slashes">//</span> trilha 02</p>
+        <h3 id="trilha-renda-fixa-title">Renda fixa na prática</h3>
+        <p>Para entender CDB, LCI/LCA, Tesouro Direto e fundo DI antes de comparar taxas — e saber o que perguntar antes de aplicar.</p>
+      </div>
+      <div class="course-grid">
+          <article class="course-card is-featured">
+            <div class="course-top"><span class="course-inst">B3 Educação</span><span class="course-free">Grátis</span></div>
+            <h4>Como investir em Renda Fixa</h4>
+            <p class="learn">O que é renda fixa e como funcionam Tesouro Direto, CDB, LCI/LCA e Fundo DI, incluindo como calcular o valor investido.</p>
+            <div class="course-meta"><span>23 min de vídeos</span><span>Iniciante</span><span>Online</span><span>Certificado: não informado</span></div>
+            
+            <a class="course-link" href="https://edu.b3.com.br/w/como-investir-em-renda-fixa" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">B3 Educação</span><span class="course-free">Grátis</span></div>
+            <h4>Renda Fixa além do tradicional</h4>
+            <p class="learn">Diferenças entre títulos prefixados, pós-fixados e indexados à inflação, e como casar cada tipo com prazos e objetivos.</p>
+            <div class="course-meta"><span>54 min de vídeos</span><span>Intermediário</span><span>Online</span><span>Certificado: não informado</span></div>
+            
+            <a class="course-link" href="https://edu.b3.com.br/w/renda-fixa-alem-do-tradicional" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card is-featured">
+            <div class="course-top"><span class="course-inst">ENAP · Escola Virtual de Governo</span><span class="course-free">Grátis</span></div>
+            <h4>Tesouro Direto</h4>
+            <p class="learn">Tipos de títulos, rentabilidade, liquidez e estratégias de compra e venda no Tesouro Direto, com calma e sem economês.</p>
+            <div class="course-meta"><span>20 horas</span><span>Iniciante/intermediário</span><span>Online</span><span>Certificado: sim</span></div>
+            <p class="course-rating"><b>4,9/5</b> em 43 avaliações na plataforma.</p>
+            <a class="course-link" href="https://www.escolavirtual.gov.br/curso/244/SEAF" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">ANBIMA</span><span class="course-free">Grátis</span></div>
+            <h4>Mercado de Renda Fixa</h4>
+            <p class="learn">Títulos públicos e privados, formação de preços, negociação e gestão de riscos — para quem quer sair do básico.</p>
+            <div class="course-meta"><span>5h43</span><span>Intermediário</span><span>Online</span><span>Certificado: confirmar na plataforma</span></div>
+            
+            <a class="course-link" href="https://cursos.anbima.com.br/detalhes-item/mercado-de-renda-fixa" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+      </div>
+    </section>
+
+    <section class="course-track" id="trilha-adiante" aria-labelledby="trilha-adiante-title">
+      <div class="course-track-head">
+        <p class="eyebrow"><span class="slashes">//</span> trilha 03</p>
+        <h3 id="trilha-adiante-title">Para ir além</h3>
+        <p>Matemática para conferir a conta, renda variável sem ilusão e diversificação internacional — depois que a base estiver firme.</p>
+      </div>
+      <div class="course-grid">
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">ENAP · Escola Virtual de Governo</span><span class="course-free">Grátis</span></div>
+            <h4>Matemática Financeira</h4>
+            <p class="learn">Juros simples e compostos, equivalência de taxas, valor presente e futuro e indicadores como VPL, TIR e payback.</p>
+            <div class="course-meta"><span>20 horas</span><span>Intermediário</span><span>Online</span><span>Certificado: sim</span></div>
+            <p class="course-rating"><b>4,9/5</b> em 114 avaliações na plataforma.</p>
+            <a class="course-link" href="https://www.escolavirtual.gov.br/curso/93" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card is-featured">
+            <div class="course-top"><span class="course-inst">ANBIMA + B3</span><span class="course-free">Grátis</span></div>
+            <h4>Partiu Investir: renda variável</h4>
+            <p class="learn">Ações, fundos imobiliários, ETFs e BDRs, com riscos, funcionamento da bolsa, corretoras e imposto de renda.</p>
+            <div class="course-meta"><span>6h05</span><span>Iniciante/intermediário</span><span>Online</span><span>Certificado: sim</span></div>
+            
+            <a class="course-link" href="https://partiuinvestir.anbima.com.br/" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">ANBIMA</span><span class="course-free">Grátis</span></div>
+            <h4>Fundos de investimento no exterior</h4>
+            <p class="learn">Como funcionam fundos com exposição internacional e para quais perfis eles podem fazer sentido na carteira.</p>
+            <div class="course-meta"><span>10 horas</span><span>Intermediário</span><span>Online</span><span>Certificado: sim, ANBIMA</span></div>
+            
+            <a class="course-link" href="https://www.anbima.com.br/email/Paginas/carreiras/curso-fundos-exterior/" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+          <article class="course-card">
+            <div class="course-top"><span class="course-inst">Senac · Orango</span><span class="course-free">Grátis</span></div>
+            <h4>Criptomoedas: investindo no futuro digital</h4>
+            <p class="learn">Tecnologias financeiras e criptomoedas com foco em entender oportunidades e riscos antes de colocar dinheiro.</p>
+            <div class="course-meta"><span>12 horas</span><span>Iniciante/intermediário</span><span>Online</span><span>Certificado: sim, Senac</span></div>
+            
+            <a class="course-link" href="https://orango.senac.br/inicio/cursos/criptomoedas-investindo-no-futuro-digital/" target="_blank" rel="noopener">Ver curso oficial ↗</a>
+          </article>
+      </div>
+    </section>
+
+    <div class="disclaimer courses-note">
+      <b>Como escolhemos:</b> só entraram cursos cuja gratuidade foi confirmada na página oficial em 22/12/2026. Onde há nota pública verificável, mostramos a nota; nos demais, a ordem segue relevância para quem tem R$ 50 mil+ investidos, qualidade da instituição e utilidade prática. É uma curadoria educativa genérica: <b>sem afiliados, sem patrocínio e sem recomendação personalizada</b>. Confira sempre as condições na página oficial antes de se inscrever.
+    </div>
   </div>
 
   <!-- ================= ABA COMO CALCULO ================= -->
@@ -2962,9 +3152,9 @@
   /* ============================================================
      Abas
      ============================================================ */
-  var tabs = [$("tab-renda-fixa"), $("tab-fundos"), $("tab-financiamento"), $("tab-consorcio"), $("tab-como-calculo")];
-  var panels = [$("panel-renda-fixa"), $("panel-fundos"), $("panel-financiamento"), $("panel-consorcio"), $("panel-como-calculo")];
-  var TAB_KEYS = ["renda-fixa", "fundos", "financiamento", "consorcio", "como-calculo"];
+  var tabs = [$("tab-renda-fixa"), $("tab-fundos"), $("tab-financiamento"), $("tab-consorcio"), $("tab-cursos"), $("tab-como-calculo")];
+  var panels = [$("panel-renda-fixa"), $("panel-fundos"), $("panel-financiamento"), $("panel-consorcio"), $("panel-cursos"), $("panel-como-calculo")];
+  var TAB_KEYS = ["renda-fixa", "fundos", "financiamento", "consorcio", "cursos", "como-calculo"];
   var activeTab = 0;
   function selectTab(idx, focus){
     activeTab = idx;
@@ -2974,7 +3164,7 @@
       panels[i].hidden = i !== idx;
     });
     if (focus) tabs[idx].focus();
-    if (idx === 4) hideSticky();
+    if (idx >= 4) hideSticky();
     if (idx === 0) renderRendaFixa();
     else if (idx === 1) renderFundos();
     else if (idx === 2) renderFinanciamento();
