@@ -1,0 +1,23 @@
+name: Testes
+
+# Roda a suíte de cálculos, a sintaxe e a conferência do hash da CSP
+# a cada push/PR. Só leitura: nenhuma permissão de escrita é pedida.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sintaxe da suíte
+        run: node --check tests/calculos.test.mjs
+      - name: Cálculos, sintaxe do script inline e hash da CSP
+        run: node --test tests/calculos.test.mjs
