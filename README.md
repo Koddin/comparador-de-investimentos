@@ -60,6 +60,44 @@ python3 -m http.server 8000
 # acesse http://localhost:8000
 ```
 
+## Segurança (CSP)
+
+A CSP no `<head>` autoriza o script inline pelo hash SHA-256 do seu conteúdo
+(`script-src 'sha256-...'`, sem `'unsafe-inline'`). **Ao editar qualquer
+caractere dentro do bloco `<script>`, recalcule o hash e atualize a meta
+CSP** — sem isso o navegador bloqueia o script e a página para de funcionar:
+
+```bash
+python3 - <<'PYEOF'
+import re, hashlib, base64
+s = open('index.html', encoding='utf-8').read()
+m = re.search(r'<script>(.*?)</script>', s, re.S)
+print(base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())
+PYEOF
+```
+
+## Checklist de qualidade (antes de publicar qualquer edição)
+
+1. **Cálculos de referência** — SAC R$ 120 mil/12 meses/1% a.m. → 1ª parcela
+   R$ 11.200,00; Price → R$ 10.661,85. Consórcio: carta R$ 300 mil, 180 meses,
+   adm. 18%, reserva 2%, reajuste 5% a.a. → parcela inicial R$ 2.000,00 e
+   total R$ 517.885,53. Se algum mudar sem intenção, não publique.
+2. **Sintaxe** — extrair o `<script>` e rodar `node --check`; abrir a página
+   servida localmente e conferir as 6 abas, claro/escuro e largura de celular
+   (360px), incluindo feedback e impressão/PDF.
+3. **CSP** — editou dentro do `<script>`? Recalcular o hash SHA-256 (acima) e
+   atualizar a meta, senão o navegador bloqueia o script inteiro.
+4. **Acessibilidade rápida** — navegar só com teclado (Tab/Shift+Tab, setas nas
+   abas, Esc no feedback), foco sempre visível e nunca escondido atrás das
+   abas fixas; todo campo com `<label>`; resultado nunca comunicado só por cor.
+5. **Performance** — digitar e arrastar sliders não pode travar: renderização
+   de input passa por `scheduleRender` (uma por aba por frame); formatadores
+   `Intl.NumberFormat` são criados uma vez e reutilizados.
+6. **Dados e segurança** — nenhum segredo/login no código (a chave do Web3Forms
+   é pública por desenho); valores do visitante não saem do navegador, exceto
+   taxas (BCB) e o feedback enviado; texto novo sem promessa de retorno nem
+   recomendação personalizada, e taxas conferidas na data da publicação.
+
 ## Aviso
 
 Ferramenta educacional. As simulações usam premissas editáveis e não constituem recomendação de investimento nem de crédito. Rentabilidade passada ou hipotética não garante retorno futuro.
