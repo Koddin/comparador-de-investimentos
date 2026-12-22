@@ -42,7 +42,7 @@ Curadoria educativa de cursos online gratuitos de instituições como ANBIMA, B3
 Selic, CDI, TR e IPCA (12 meses) são buscados ao abrir a página diretamente nas **APIs públicas do Banco Central do Brasil** (SGS — séries 432, 4389, 226 e 13522), com a data do dado exibida na tela. Sem conexão, a ferramenta usa valores de referência sinalizados; qualquer taxa pode ser editada para simular cenários.
 
 ### Extras
-Compartilhar simulação por link com parâmetros, imprimir/salvar PDF, aba **"Como calculo"** com fórmulas, fontes oficiais e premissas, equivalência CDB x LCI calculada no cenário, sliders sincronizados de valor/aporte, resultado fixo no celular e **formulário de feedback** (nome, e-mail e mensagem) com envio por relay de formulário, sem exibir o endereço de destino na página.
+Compartilhar simulação por link com parâmetros, imprimir/salvar PDF, aba **"Como calculo"** com fórmulas, fontes oficiais e premissas, equivalência CDB x LCI calculada no cenário, sliders sincronizados de valor/aporte, resultado fixo no celular e **formulário de feedback** (nome, e-mail e mensagem) com envio pelo Web3Forms, aviso de privacidade no próprio formulário e sem exibir o endereço de destino na página.
 
 ## Tecnologias
 
@@ -59,6 +59,23 @@ Basta abrir o `index.html` no navegador, ou servir a pasta:
 python3 -m http.server 8000
 # acesse http://localhost:8000
 ```
+
+## Testes automatizados
+
+A suíte usa o test runner nativo do Node (sem dependências e sem build)
+e extrai as funções de cálculo de dentro do próprio `index.html`, para
+testar o código que vai ao ar — não uma cópia:
+
+```bash
+node --test tests/calculos.test.mjs
+```
+
+Cobertura: sintaxe do script inline, hash da CSP, aviso de privacidade
+do feedback, IR regressivo nas fronteiras, CDB x LCI (182 dias e 2
+anos) e equivalência por bisseção, IOF, come-cotas, SAC/Price,
+amortização extra, taxa efetiva/CET e consórcio (cenários de
+referência, padrão da tela, sem reajuste e lances). O workflow
+`.github/workflows/testes.yml` roda a mesma suíte a cada push/PR.
 
 ## Segurança (CSP)
 
@@ -78,10 +95,10 @@ PYEOF
 
 ## Checklist de qualidade (antes de publicar qualquer edição)
 
-1. **Cálculos de referência** — SAC R$ 120 mil/12 meses/1% a.m. → 1ª parcela
-   R$ 11.200,00; Price → R$ 10.661,85. Consórcio: carta R$ 300 mil, 180 meses,
-   adm. 18%, reserva 2%, reajuste 5% a.a. → parcela inicial R$ 2.000,00 e
-   total R$ 517.885,53. Se algum mudar sem intenção, não publique.
+1. **Testes automatizados** — `node --test tests/calculos.test.mjs` verde
+   (cálculos de referência SAC/Price/consórcio, CDB x LCI, come-cotas,
+   taxa efetiva, sintaxe e hash da CSP). Se algum mudar sem intenção,
+   não publique.
 2. **Sintaxe** — extrair o `<script>` e rodar `node --check`; abrir a página
    servida localmente e conferir as 6 abas, claro/escuro e largura de celular
    (360px), incluindo feedback e impressão/PDF.

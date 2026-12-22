@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vQZ6fmQ2mA24J+bPla/nP2HXCPbkcRdapdhL3KbTHRc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.bcb.gov.br https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cJass8r6rlqLy+DO2uI8vJFhapzNMLTFfzZF8OcUrGM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.bcb.gov.br https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -580,6 +580,9 @@
   .fb-status.on{display:block}
   .fb-status.ok{background:var(--accent-soft);color:var(--ink)}
   .fb-status.err{background:rgba(201,42,42,.10);color:var(--ink)}
+  .fb-privacy{margin:14px 0 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+  .fb-privacy summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+  .fb-privacy p{margin:0 0 8px}
   .fb-honey{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
 
   /* ---------- impressão ---------- */
@@ -1703,6 +1706,12 @@
       <button type="button" class="fb-cancel" id="fb-cancel">Cancelar</button>
     </div>
     <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+    <details class="fb-privacy">
+      <summary>Privacidade do feedback</summary>
+      <p>Ao enviar, a Finança em Código usa seu nome, e-mail e mensagem apenas para ler, responder e melhorar esta ferramenta. Não usamos esses dados para marketing.</p>
+      <p>O envio é processado pelo Web3Forms, que registra dados técnicos (como IP e navegador) e pode compartilhar IP e e-mail com serviços antispam (CleanTalk/Akismet). Os registros de novos envios são guardados por até 30 dias e depois excluídos.</p>
+      <p>Para pedir acesso ou exclusão dos seus dados, envie uma nova mensagem por este formulário, do mesmo e-mail, começando com “Privacidade:”.</p>
+    </details>
   </form>
 </dialog>
 
@@ -2170,6 +2179,22 @@
       (real >= 0 ? "+" : "") + PCT.format(real) + "% a.a.");
   }
 
+  // Equivalência CDB x LCI: percentual do CDI que um CDB precisaria
+  // pagar para entregar o mesmo valor líquido da LCI/LCA no cenário.
+  function cdbEquivalencePct(p, lciLiquido){
+    var cdbProd = PRODUCTS.filter(function(pr){ return pr.id === "cdb"; })[0];
+    var lo = 0, hi = 4;
+    for (var i = 0; i < 50; i++){
+      var mid = (lo + hi) / 2;
+      var pp = {};
+      Object.keys(p).forEach(function(k){ pp[k] = p[k]; });
+      pp.pctCdb = mid;
+      if (simulate(cdbProd, pp, p.meses).liquido < lciLiquido) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2 * 100;
+  }
+
   function renderRendaFixa(){
     var p = readParams();
     $("poupanca-regra").textContent = p.selic > 0.085
@@ -2189,16 +2214,8 @@
     // Equivalência CDB x LCI: quanto um CDB precisaria pagar (% do CDI)
     // para entregar o mesmo líquido da LCI/LCA neste prazo e cenário.
     var lciRes = results.filter(function(r){return r.prod.id==="lci";})[0];
-    var cdbProd = PRODUCTS.filter(function(pr){return pr.id==="cdb";})[0];
     if (lciRes && lciRes.ganhoLiquido > 0 && winner.principal > 0){
-      var lo = 0, hi = 4;
-      for (var bi = 0; bi < 50; bi++){
-        var mid = (lo + hi) / 2;
-        var pp = {}; Object.keys(p).forEach(function(k){ pp[k] = p[k]; });
-        pp.pctCdb = mid;
-        if (simulate(cdbProd, pp, p.meses).liquido < lciRes.liquido) lo = mid; else hi = mid;
-      }
-      var equiv = (lo + hi) / 2 * 100;
+      var equiv = cdbEquivalencePct(p, lciRes.liquido);
       var eqDiv = document.createElement("div");
       eqDiv.className = "w-equiv";
       eqDiv.innerHTML = "Para empatar com a LCI/LCA de <b>" + PCT.format(p.pctLci * 100) +
@@ -2506,8 +2523,8 @@
   // Simula um fundo por T meses inteiros, com taxa de administração
   // descontada mês a mês e come-cotas semestral sobre o rendimento
   // acumulado desde o último evento (ou desde o início).
-  function simulateFund(f, p, T){
-    var inp = fundInputs(f);
+  function simulateFund(f, p, T, inputs){
+    var inp = inputs || fundInputs(f);
     var grossAnnual = f.returnType === "cdi" ? p.cdi * inp.ret : inp.ret;
     var rGross = Math.pow(1 + grossAnnual, 1/12) - 1;
     var admFactor = Math.pow(1 - inp.adm, 1/12);
