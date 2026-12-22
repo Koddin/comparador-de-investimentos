@@ -7,19 +7,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318163D'/%3E%3Cg fill='none' stroke='%23FEE400' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16 10 32l12 16'/%3E%3Cpath d='M42 16l12 16-12 16'/%3E%3Cpath d='M37 13 27 51'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#18163D">
 <title>Comparador de Investimentos — Finança em Código</title>
-<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, simule financiamentos SAC e Price e descubra a taxa efetiva de um contrato, com taxas oficiais do Banco Central.">
+<meta name="description" content="Compare CDB, LCI/LCA, Tesouro Selic, fundos de investimento e poupança pelo rendimento líquido de imposto de renda, simule financiamentos SAC e Price, compare consórcio com financiamento e descubra a taxa efetiva de um contrato, com taxas oficiais do Banco Central.">
 <link rel="canonical" href="https://koddin.github.io/comparador-de-investimentos/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Finança em Código">
 <meta property="og:title" content="Comparador de Investimentos — rendimento líquido de IR">
-<meta property="og:description" content="CDB, LCI/LCA, Tesouro Selic, fundos e poupança pelo que sobra depois do IR — e financiamento SAC x Price, amortização extra e taxa efetiva de contrato. Taxas oficiais do Banco Central em tempo real.">
+<meta property="og:description" content="CDB, LCI/LCA, Tesouro Selic, fundos e poupança pelo que sobra depois do IR — e financiamento SAC x Price, consórcio x financiamento, amortização extra e taxa efetiva de contrato. Taxas oficiais do Banco Central em tempo real.">
 <meta property="og:url" content="https://koddin.github.io/comparador-de-investimentos/">
 <meta property="og:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
 <meta property="og:image:alt" content="Comparador de Investimentos da Finança em Código — quanto sobra depois do imposto de renda">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Comparador de Investimentos — rendimento líquido de IR">
-<meta name="twitter:description" content="Compare investimentos pelo valor líquido de IR e simule financiamento SAC x Price, com taxas oficiais do Banco Central.">
+<meta name="twitter:description" content="Compare investimentos pelo valor líquido de IR, simule financiamento SAC x Price e consórcio x financiamento, com taxas oficiais do Banco Central.">
 <meta name="twitter:image" content="https://koddin.github.io/comparador-de-investimentos/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@
   }
   @media (max-width:640px){
     .tabs{flex-wrap:wrap;border-radius:24px}
-    .tabs button{flex:1 1 44%;font-size:.95rem}
+    .tabs button{flex:1 1 30%;font-size:.92rem;padding:8px 6px}
   }
   .tabs button[aria-selected="true"]{background:var(--yellow);color:var(--navy);font-weight:700}
   .tabs button:hover:not([aria-selected="true"]){color:var(--ink);background:var(--surface2)}
@@ -427,6 +427,11 @@
   .prop-card.is-cheaper{border:1.5px solid var(--yellow);background:var(--surface)}
   .prop-card h3{margin:0 0 13px;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .prop-result{border-top:1.5px dashed var(--line);margin-top:14px;padding-top:13px}
+  table.amort tr.is-contemplacao td{background:var(--win-row)}
+  .con-decomp{margin-top:16px}
+  .con-decomp .w-split-bar{background:var(--surface2)}
+  .con-decomp .w-split-legend{color:var(--muted)}
+  .con-decomp .w-split-legend b{color:var(--ink)}
 
   /* ---------- meta / objetivo ---------- */
   .meta-card{margin-top:20px}
@@ -596,7 +601,7 @@
 
     <p class="eyebrow"><span class="slashes">//</span> ferramenta da casa</p>
     <h1>Comparador de Investimentos<span class="cursor-bloco" aria-hidden="true"></span></h1>
-    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <span class="marca-texto">depois do imposto</span>, não pela taxa anunciada. A gente mostra a conta aberta, com as premissas na tela. E, na aba Financiamento, SAC x Price e a taxa real escondida num contrato.</p>
+    <p class="lead">CDB, LCI/LCA, Tesouro Selic, fundos e poupança lado a lado — pelo que sobra <span class="marca-texto">depois do imposto</span>, não pela taxa anunciada. A gente mostra a conta aberta, com as premissas na tela. E, nas abas de crédito, SAC x Price, consórcio x financiamento e a taxa real escondida num contrato.</p>
 
     <div class="rate-chips" aria-label="Taxas de referência">
       <span class="chip" id="chip-selic">Selic <b id="chip-selic-v">13,75% a.a.</b><span class="manual-tag">manual</span></span>
@@ -623,6 +628,7 @@
       <button type="button" role="tab" id="tab-renda-fixa" aria-controls="panel-renda-fixa" aria-selected="true">Renda fixa</button>
       <button type="button" role="tab" id="tab-fundos" aria-controls="panel-fundos" aria-selected="false" tabindex="-1">Fundos</button>
       <button type="button" role="tab" id="tab-financiamento" aria-controls="panel-financiamento" aria-selected="false" tabindex="-1">Financiamento</button>
+      <button type="button" role="tab" id="tab-consorcio" aria-controls="panel-consorcio" aria-selected="false" tabindex="-1">Consórcio</button>
       <button type="button" role="tab" id="tab-como-calculo" aria-controls="panel-como-calculo" aria-selected="false" tabindex="-1">Como calculo</button>
     </div>
   </div>
@@ -1153,6 +1159,203 @@
     </section>
   </div>
 
+  <!-- ================= ABA CONSÓRCIO ================= -->
+  <div role="tabpanel" id="panel-consorcio" aria-labelledby="tab-consorcio" hidden>
+    <div class="fin-layout">
+      <section class="card fin-controls" aria-labelledby="con-title">
+        <p class="eyebrow"><span class="slashes">//</span> consórcio</p>
+        <h2 id="con-title">Consórcio x financiamento</h2>
+        <p class="sub">O consórcio não cobra juros — cobra taxa de administração, fundo de reserva e reajuste anual do grupo. Aqui a conta aparece inteira, e no fim a gente compara com financiar o mesmo bem, no mesmo prazo.</p>
+
+        <div class="field">
+          <div class="label-row"><label for="con-tipo">Tipo de bem</label></div>
+          <select id="con-tipo">
+            <option value="imovel" selected>Imóvel</option>
+            <option value="veiculo">Veículo</option>
+          </select>
+          <p class="hint">Trocar o tipo preenche valores típicos de mercado (médias do Banco Central, jun/2026). Tudo continua editável — confira sempre a proposta do grupo.</p>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="con-carta">Valor do bem / carta de crédito</label></div>
+          <div class="input-row"><span class="prefix">R$</span><input id="con-carta" type="text" inputmode="decimal" value="300.000" autocomplete="off"></div>
+          <input id="con-carta-range" type="range" min="10000" max="1000000" step="5000" value="300000" aria-label="Valor da carta (controle deslizante)">
+          <div class="range-scale" aria-hidden="true"><span>R$ 10 mil</span><span>R$ 1 milhão</span></div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <div class="label-row"><label for="con-prazo">Prazo do grupo</label></div>
+            <div class="input-row"><input id="con-prazo" type="text" inputmode="decimal" value="200" autocomplete="off"><span class="suffix">meses</span></div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="con-adm">Taxa de administração</label>
+              <details class="help"><summary aria-label="Sobre a taxa de administração">?</summary>
+                <div class="help-body">É o que a administradora cobra pelo serviço, como <strong>percentual total sobre a carta</strong>, diluído nas parcelas — não é taxa ao ano nem ao mês. Exemplo: 20% numa carta de R$ 300 mil são R$ 60 mil no plano inteiro. Médias do Banco Central (grupos formados até jun/2026): imóvel ≈ 21,19%, veículo ≈ 15,16%. O seu grupo pode cobrar outra coisa.</div>
+              </details>
+            </div>
+            <div class="input-row"><input id="con-adm" type="text" inputmode="decimal" value="21,19" autocomplete="off"><span class="suffix">% total</span></div>
+          </div>
+        </div>
+        <input id="con-prazo-range" type="range" min="12" max="240" step="1" value="200" aria-label="Prazo do grupo em meses (controle deslizante)">
+        <div class="range-scale" aria-hidden="true"><span>12 meses</span><span>240 meses</span></div>
+        <div class="presets" role="group" aria-label="Prazos rápidos do consórcio">
+          <button type="button" data-conpreset="60">5 anos</button>
+          <button type="button" data-conpreset="120">10 anos</button>
+          <button type="button" data-conpreset="180">15 anos</button>
+          <button type="button" data-conpreset="200" aria-pressed="true">200 meses</button>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <div class="label-row">
+              <label for="con-reserva">Fundo de reserva</label>
+              <details class="help"><summary aria-label="Sobre o fundo de reserva">?</summary>
+                <div class="help-body">Percentual total sobre a carta, diluído nas parcelas, que cobre inadimplência e despesas do grupo. Se sobrar no encerramento, a sobra é rateada entre os participantes — aqui ele entra como custo, sem contar essa possível devolução. Típico: 0% a 3%.</div>
+              </details>
+            </div>
+            <div class="input-row"><input id="con-reserva" type="text" inputmode="decimal" value="2,00" autocomplete="off"><span class="suffix">% total</span></div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="con-seguro">Seguro mensal <span style="color:var(--muted);font-weight:400">(opcional)</span></label></div>
+            <div class="input-row"><span class="prefix">R$</span><input id="con-seguro" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
+            <p class="hint">Valor inicial; aqui ele é reajustado junto com o grupo. Muitas tabelas mostram a parcela sem seguro — confira.</p>
+          </div>
+        </div>
+
+        <div class="prod-edit">
+          <h3>Reajuste do grupo</h3>
+          <p class="sub">Todo ano, no aniversário do grupo, a carta e as parcelas são corrigidas pelo índice do contrato. É isso que mantém o poder de compra — e faz a parcela subir.</p>
+          <div class="two">
+            <div class="field">
+              <div class="label-row"><label for="con-reajuste">Reajuste estimado</label></div>
+              <div class="input-row"><input id="con-reajuste" type="text" inputmode="decimal" value="5,00" autocomplete="off"><span class="suffix">% a.a.</span></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="con-indice">Índice do contrato</label></div>
+              <select id="con-indice">
+                <option value="INCC" selected>INCC (construção)</option>
+                <option value="IPCA">IPCA (inflação)</option>
+                <option value="IGP-M">IGP-M</option>
+                <option value="INPC">INPC</option>
+                <option value="preço do bem">Preço do bem de referência</option>
+                <option value="percentual fixo do contrato">Percentual fixo do contrato</option>
+              </select>
+            </div>
+          </div>
+          <div class="presets" role="group" aria-label="Reajustes rápidos">
+            <button type="button" data-conreajuste="0">0% (sem reajuste)</button>
+            <button type="button" data-conreajuste="3">3% a.a.</button>
+            <button type="button" data-conreajuste="5" aria-pressed="true">5% a.a.</button>
+            <button type="button" data-conreajuste="8">8% a.a.</button>
+          </div>
+          <p class="hint" id="con-reajuste-hint"></p>
+        </div>
+
+        <div class="prod-edit">
+          <h3>Contemplação e lance</h3>
+          <p class="sub">Não existe data garantida: a contemplação vem por sorteio ou lance, do primeiro ao último mês. Escolha um mês só como cenário para ver a carta reajustada e o efeito do lance.</p>
+          <div class="field">
+            <div class="label-row"><label for="con-contemplacao">Supondo contemplação no mês</label></div>
+            <div class="input-row"><input id="con-contemplacao" type="text" inputmode="decimal" value="60" autocomplete="off"><span class="suffix">mês</span></div>
+            <input id="con-contemplacao-range" type="range" min="1" max="240" step="1" value="60" aria-label="Mês suposto de contemplação (controle deslizante)">
+            <p class="hint" id="con-contemplacao-hint"></p>
+          </div>
+          <div class="two">
+            <div class="field">
+              <div class="label-row"><label for="con-lance-tipo">Lance <span style="color:var(--muted);font-weight:400">(opcional)</span></label></div>
+              <select id="con-lance-tipo">
+                <option value="nenhum" selected>Sem lance</option>
+                <option value="livre">Livre (do bolso / FGTS)</option>
+                <option value="embutido">Embutido (da própria carta)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="con-lance">Valor do lance</label>
+                <details class="help"><summary aria-label="Sobre o lance">?</summary>
+                  <div class="help-body">Lance não é desconto: é <strong>antecipação</strong> do saldo. O livre sai do seu bolso (ou do FGTS, no imóvel) e reduz as parcelas restantes. O embutido sai da própria carta — você recebe menos crédito (tipicamente até 25–30% da carta). Aqui o lance abate o saldo e recalcula a parcela dos meses restantes.</div>
+                </details>
+              </div>
+              <div class="input-row"><input id="con-lance" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="suffix">% da carta</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-edit">
+          <h3>Financiamento para comparar</h3>
+          <p class="sub">Mesmo bem, mesmo prazo do consórcio. A diferença: no financiamento o bem é seu desde o primeiro dia — e os juros cobram por isso.</p>
+          <div class="two">
+            <div class="field">
+              <div class="label-row"><label for="con-fin-entrada">Entrada</label></div>
+              <div class="input-row"><span class="prefix">R$</span><input id="con-fin-entrada" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="con-fin-taxa">Taxa de juros</label></div>
+              <div class="input-row"><input id="con-fin-taxa" type="text" inputmode="decimal" value="1,10" autocomplete="off"><span class="suffix">% a.m.</span></div>
+              <p class="hint" id="con-fin-taxa-aa"></p>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <div class="label-row"><label for="con-fin-sistema">Sistema</label></div>
+            <select id="con-fin-sistema">
+              <option value="sac" selected>SAC (parcela cai todo mês)</option>
+              <option value="price">Price (parcela fixa)</option>
+            </select>
+            <p class="hint">Sem TR, seguros nem tarifas no financiamento — com eles, ele fica mais caro que o mostrado.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="fin-results">
+        <div class="winner" id="con-winner"></div>
+        <div class="sys-grid">
+          <article class="sys-card" id="con-card-consorcio" aria-labelledby="con-card-consorcio-title"></article>
+          <article class="sys-card" id="con-card-financiamento" aria-labelledby="con-card-financiamento-title"></article>
+        </div>
+
+        <section class="card" aria-labelledby="con-chart-title">
+          <h2 id="con-chart-title">A parcela ao longo do tempo</h2>
+          <p class="sub">A do consórcio sobe a cada reajuste anual do grupo; a do financiamento segue o sistema escolhido. Toque ou passe o mouse para ver os valores.</p>
+          <div class="chart-box" id="con-chart-box">
+            <div class="chart-tip" id="con-chart-tip" role="status"></div>
+          </div>
+          <div class="chart-legend" id="con-chart-legend"></div>
+        </section>
+
+        <section class="card" aria-labelledby="con-table-title">
+          <h2 id="con-table-title">Consórcio ano a ano</h2>
+          <p class="sub">Carta reajustada, parcela do ano e acumulado pago. A linha destacada é o ano da contemplação suposta. Valores em reais (R$).</p>
+          <div class="table-scroll">
+            <table class="amort" id="con-table"></table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card edu" aria-labelledby="con-edu-title">
+      <h2 id="con-edu-title">Consórcio: quando faz sentido — e quando não faz</h2>
+      <div class="edu-grid">
+        <div>
+          <h3>“Sem juros” não é “sem custo”</h3>
+          <p>A parcela do consórcio junta três coisas: o <strong>fundo comum</strong> (a parte que vira carta de crédito para o grupo), a <strong>taxa de administração</strong> (o que a administradora cobra pelo serviço, um percentual total sobre a carta diluído nas parcelas) e, quando o contrato prevê, <strong>fundo de reserva</strong> e <strong>seguro</strong>. Somando administração e reserva, o custo costuma ficar entre 15% e 25% da carta no imóvel — bem menos que os juros de um financiamento longo, mas longe de zero.</p>
+          <h3>O reajuste é o outro custo silencioso</h3>
+          <p>Todo ano o grupo corrige a carta e as parcelas pelo índice do contrato (INCC, IPCA, preço do bem…). Isso protege quem ainda não foi contemplado — a carta acompanha o preço do bem —, mas significa que a parcela final pode ser o dobro da inicial num grupo longo. Parcela “a partir de” sem mostrar a última é meia verdade: por isso aqui você vê a primeira, a do ano da contemplação e a última.</p>
+          <h3>Contemplação não tem data</h3>
+          <p>Você recebe a carta por <strong>sorteio</strong> mensal entre cotas em dia ou por <strong>lance</strong> — e lance é antecipação do saldo, não desconto. Nos dados do Banco Central, a maioria das contemplações recentes veio por lance, o que na prática significa ter dinheiro guardado para ofertar. Quem precisa do bem agora, ou não pode esperar nem dar lance, está comprando incerteza.</p>
+        </div>
+        <div>
+          <h3>Para quem a conta costuma fechar</h3>
+          <p>Para quem <strong>pode esperar</strong> (troca de imóvel planejada, segundo carro, bem sem urgência), tem disciplina para pagar a parcela reajustada até o fim e compara a taxa de administração entre administradoras antes de assinar — ela varia muito de grupo para grupo. Para quem precisa do bem já, o financiamento entrega hoje e cobra juros por essa pressa: às vezes é a escolha certa, desde que com a conta aberta.</p>
+          <h3>O que esta simulação não inclui</h3>
+          <p>Parcela reduzida até a contemplação, taxa de administração antecipada nas primeiras parcelas, rendimento do dinheiro enquanto espera, custo de espera (aluguel, transporte), devolução de sobras do fundo de reserva, impostos e cartório na compra do bem, e — no financiamento — TR, seguros obrigatórios e tarifas. O reajuste é suposto constante; na vida real o índice varia ano a ano. Condições que valem são as do contrato do grupo: esta é uma ferramenta educacional, não uma proposta de administradora nem recomendação.</p>
+          <p class="muted">Premissas: parcela = carta reajustada × (1 + administração + reserva) ÷ prazo, mais o seguro reajustado; reajuste a cada 12 meses sobre carta e parcelas, inclusive depois da contemplação; lance abate o saldo e recalcula a parcela restante; financiamento com mesmo valor e prazo, sem correção do saldo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- ================= ABA COMO CALCULO ================= -->
   <div role="tabpanel" id="panel-como-calculo" aria-labelledby="tab-como-calculo" hidden>
     <section class="card edu" aria-labelledby="como-title" style="margin-top:14px">
@@ -1207,6 +1410,14 @@
           <h3>Amortização extra</h3>
           <p>O valor extra abate o principal junto com cada parcela. Em “reduzir prazo”, a parcela contratual (Price) ou a amortização contratual (SAC) é mantida e o contrato termina antes. Em “reduzir parcela”, a parcela contratual é recalculada a cada mês sobre o saldo e o prazo restante — por isso ela cai mês a mês enquanto o extra continuar.</p>
 
+          <h3>Consórcio</h3>
+          <p>A taxa de administração e o fundo de reserva são percentuais <strong>totais sobre a carta</strong>, diluídos em partes iguais nas parcelas. A parcela inicial é:</p>
+          <div class="formula">parcela = carta × (1 + administração + reserva) / nº de meses + seguro</div>
+          <p>A cada 12 meses, no aniversário do grupo, carta e parcelas são corrigidas pelo reajuste suposto — inclusive depois da contemplação, porque o saldo restante também é corrigido:</p>
+          <div class="formula">carta reajustada = carta × (1 + reajuste)^(anos completos)<br>parcela do ano = carta reajustada × (1 + administração + reserva) / prazo + seguro reajustado</div>
+          <p>Na contemplação suposta, a carta recebida é a já reajustada até ali. Lance é antecipação de saldo: o <strong>livre</strong> sai do bolso e abate o saldo; o <strong>embutido</strong> sai da própria carta e reduz o crédito liberado. Nos dois casos, o percentual restante do plano é redistribuído nas parcelas que faltam. O custo do consórcio é a soma das parcelas (mais o lance livre, se houver) comparada ao financiamento de mesmo valor e prazo; além do total nominal, a aba mostra os dois totais em <strong>valores de hoje</strong>, descontando cada parcela pelo reajuste suposto — uma convenção de comparação, não um rendimento.</p>
+          <p class="muted">Simplificações: reajuste anual constante (o índice real varia), sem parcela reduzida nem taxa antecipada, sem devolução de sobras do fundo de reserva e sem custo de espera. Contemplação é cenário escolhido por você — sorteio e lance não têm data garantida.</p>
+
           <h3>Taxa efetiva de um contrato</h3>
           <p>Dado o valor recebido, a parcela e o prazo, a taxa efetiva é a que iguala o valor presente das parcelas ao valor recebido — a equação da anuidade:</p>
           <div class="formula">valor recebido = parcela × (1 − (1 + i)^−n) / i</div>
@@ -1220,6 +1431,8 @@
             <li><a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json" target="_blank" rel="noopener">Banco Central — SGS 13522</a>: IPCA acumulado em 12 meses (IBGE).</li>
             <li>Tabela regressiva de IR e tabela de IOF: regras da Receita Federal para aplicações financeiras de pessoa física.</li>
             <li>Custódia da B3 no Tesouro Selic: 0,20% ao ano apenas sobre o saldo acima de R$ 10 mil.</li>
+            <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/administradoraconsorcio" target="_blank" rel="noopener">Banco Central — sistema de consórcios</a>: como funciona, direitos do consorciado e estatísticas do setor (taxas médias de administração usadas como valores típicos editáveis na aba Consórcio).</li>
+            <li>Lei nº 11.795/2008: marco legal do consórcio — parcela formada por fundo comum, taxa de administração e, se previstos em contrato, fundo de reserva e seguro.</li>
           </ul>
           <p class="muted">As taxas são buscadas no navegador ao abrir a página e ao tocar em “Atualizar taxas”. Sem conexão, a página usa valores de referência e avisa no topo; qualquer valor editado à mão é marcado como “manual”.</p>
 
@@ -1229,6 +1442,7 @@
             <li>Capitalização mensal composta; aportes no início de cada mês; prazo convertido a 365 dias por ano.</li>
             <li>Sem taxa de performance, carregamento, carências de LCI/LCA ou spreads de venda antecipada do Tesouro.</li>
             <li>Financiamento sem correção do saldo (TR), com seguros apenas onde informados e taxa constante.</li>
+            <li>Consórcio com taxa de administração e fundo de reserva totais sobre a carta, reajuste anual constante, contemplação apenas como cenário (sem modelar sorteio) e sem custo de espera.</li>
             <li>Resultados são estimativas educacionais, não recomendação de investimento nem proposta de crédito.</li>
           </ul>
         </div>
@@ -2487,19 +2701,270 @@
       ' — já somados juros, tarifas iniciais e seguros mensais. Compare sempre o custo total (e o CET), nunca só a taxa anunciada ou o valor da parcela.</p></div>';
   }
 
+  /* ============================================================
+     Aba Consórcio — taxa de administração, fundo de reserva,
+     reajuste anual do grupo, contemplação suposta, lance e
+     comparação com financiamento de mesmo valor e prazo
+     ============================================================ */
+  function readConsParams(){
+    var prazo = Math.round(clamp(parseNum($("con-prazo").value), 1, 360, 200));
+    var carta = clamp(parseNum($("con-carta").value), 0, 1e10, 300000);
+    return {
+      tipo: $("con-tipo").value,
+      carta: carta,
+      prazo: prazo,
+      adm: clamp(parseNum($("con-adm").value), 0, 100, 21.19) / 100,
+      reserva: clamp(parseNum($("con-reserva").value), 0, 20, 2) / 100,
+      seguro: clamp(parseNum($("con-seguro").value), 0, 1e8, 0),
+      reajuste: clamp(parseNum($("con-reajuste").value), -20, 50, 5) / 100,
+      indice: $("con-indice").value,
+      contemplacao: Math.min(prazo, Math.max(1, Math.round(clamp(parseNum($("con-contemplacao").value), 1, 360, 60)))),
+      lanceTipo: $("con-lance-tipo").value,
+      lance: clamp(parseNum($("con-lance").value), 0, 90, 0) / 100,
+      finEntrada: Math.min(carta, clamp(parseNum($("con-fin-entrada").value), 0, 1e10, 0)),
+      finTaxa: clamp(parseNum($("con-fin-taxa").value), 0, 20, 1.10) / 100,
+      finSistema: $("con-fin-sistema").value
+    };
+  }
+
+  // Percentual total do plano = 100% (fundo comum) + administração +
+  // reserva, diluído em partes iguais. A cada 12 meses a carta é
+  // reajustada e a parcela acompanha na mesma proporção. Lance abate
+  // o percentual restante, redistribuído nos meses que faltam.
+  function consorcioSchedule(p){
+    var totalPct = 1 + p.adm + p.reserva;
+    var pctMes = p.prazo > 0 ? totalPct / p.prazo : 0;
+    var cartaCont = p.carta * Math.pow(1 + p.reajuste, Math.floor((p.contemplacao - 1) / 12));
+    var lanceValor = p.lanceTipo === "nenhum" ? 0 : cartaCont * p.lance;
+    var credito = cartaCont - (p.lanceTipo === "embutido" ? lanceValor : 0);
+    var descMes = Math.pow(1 + p.reajuste, 1 / 12) - 1;
+    var rows = [], pagoPct = 0, acumulado = 0;
+    var totComum = 0, totTaxas = 0, totSeguro = 0, totParcelas = 0, pvParcelas = 0;
+    for (var m = 1; m <= p.prazo; m++){
+      if (m === p.contemplacao + 1 && p.lanceTipo !== "nenhum" && p.lance > 0){
+        var restantePct = Math.max(0, totalPct - pagoPct - p.lance);
+        var mesesRest = p.prazo - p.contemplacao;
+        pctMes = mesesRest > 0 ? restantePct / mesesRest : 0;
+      }
+      var anos = Math.floor((m - 1) / 12);
+      var fator = Math.pow(1 + p.reajuste, anos);
+      var cartaT = p.carta * fator;
+      var base = cartaT * pctMes;
+      var comum = totalPct > 0 ? base / totalPct : 0;
+      var taxas = base - comum;
+      var seguro = p.seguro * fator;
+      var parcela = base + seguro;
+      pagoPct += pctMes;
+      acumulado += parcela;
+      totComum += comum; totTaxas += taxas; totSeguro += seguro; totParcelas += parcela;
+      pvParcelas += parcela / Math.pow(1 + descMes, m);
+      rows.push({ m: m, carta: cartaT, parcela: parcela, comum: comum,
+                  taxas: taxas, seguro: seguro, acumulado: acumulado });
+    }
+    var lanceBolso = p.lanceTipo === "livre" ? lanceValor : 0;
+    return {
+      rows: rows, cartaCont: cartaCont, credito: credito,
+      lanceValor: lanceValor, lanceBolso: lanceBolso,
+      primeira: rows.length ? rows[0].parcela : 0,
+      ultima: rows.length ? rows[rows.length - 1].parcela : 0,
+      parcelaCont: rows.length ? rows[p.contemplacao - 1].parcela : 0,
+      totalParcelas: totParcelas,
+      totalPago: totParcelas + lanceBolso,
+      totComum: totComum, totTaxas: totTaxas, totSeguro: totSeguro,
+      pv: pvParcelas + lanceBolso / Math.pow(1 + descMes, p.contemplacao)
+    };
+  }
+
+  function renderConsorcio(){
+    var p = readConsParams();
+    var cons = consorcioSchedule(p);
+    var financiado = Math.max(0, p.carta - p.finEntrada);
+    var fin = scheduleSummary(
+      amortSchedule(p.finSistema, financiado, p.prazo, p.finTaxa, 0, "prazo"), financiado);
+    var totalFin = p.finEntrada + fin.totalPago;
+    var descMes = Math.pow(1 + p.reajuste, 1 / 12) - 1;
+    var pvFin = p.finEntrada;
+    fin.rows.forEach(function(r){ pvFin += r.payment / Math.pow(1 + descMes, r.m); });
+
+    $("con-fin-taxa-aa").textContent = "Equivale a " + PCT.format(annualFromMonthly(p.finTaxa)) + "% ao ano.";
+    $("con-reajuste-hint").textContent = p.reajuste === 0
+      ? "Sem reajuste, a parcela fica igual do começo ao fim — mas a carta também não acompanha o preço do bem."
+      : "Com reajuste de " + PCT.format(p.reajuste * 100) + "% a.a. (" + p.indice + "), a parcela sai de " +
+        BRL.format(cons.primeira) + " para " + BRL.format(cons.ultima) + " na última.";
+    $("con-contemplacao-hint").textContent =
+      "Cenário, não promessa: supondo o mês " + p.contemplacao + " de " + p.prazo +
+      ", a carta já reajustada seria de " + BRL.format(cons.cartaCont) +
+      (p.lanceTipo === "embutido" && p.lance > 0
+        ? ", e o lance embutido reduziria o crédito liberado para " + BRL.format(cons.credito) + "."
+        : ".");
+
+    if (!(p.carta > 0)){
+      $("con-winner").innerHTML =
+        '<div class="w-calc">calculo: consórcio × financiamento</div>' +
+        '<div><div class="w-label">Comece pelo valor</div><div class="w-name">Quanto vale o bem?</div></div>' +
+        '<div class="w-detail">Informe o valor da carta de crédito para ver a parcela do consórcio com taxa de administração e reajuste do grupo — e quanto isso economiza (ou não) contra financiar o mesmo bem.</div>';
+      $("con-card-consorcio").innerHTML = '<h3 id="con-card-consorcio-title">Consórcio</h3><p class="sys-desc">Preencha o valor da carta para simular.</p>';
+      $("con-card-financiamento").innerHTML = '<h3 id="con-card-financiamento-title">Financiamento</h3><p class="sys-desc">Preencha o valor do bem para simular.</p>';
+      $("con-table").innerHTML = "";
+      if (activeTab === 3) hideSticky();
+      return;
+    }
+
+    var diff = totalFin - cons.totalPago;         // > 0: consórcio mais barato
+    var diffPv = pvFin - cons.pv;
+    var consCheaper = diff >= 0;
+    var cheaperName = consCheaper ? "Consórcio" : "Financiamento";
+    var diffPct = Math.max(totalFin, cons.totalPago) > 0
+      ? Math.abs(diff) / Math.max(totalFin, cons.totalPago) * 100 : 0;
+    $("con-winner").innerHTML =
+      '<div class="w-calc">calculo: consórcio × financiamento · carta de ' + BRL.format(p.carta) +
+      ' · ' + p.prazo + ' meses · adm. de ' + PCT.format(p.adm * 100) + '% total · reajuste de ' +
+      PCT.format(p.reajuste * 100) + '% a.a. (' + p.indice + ')</div>' +
+      '<div><div class="w-label">Menor custo total</div><div class="w-name">' + cheaperName + '</div></div>' +
+      '<div style="text-align:right"><div class="w-value num">' + BRL.format(Math.abs(diff)) + '</div>' +
+      '<div class="w-gain">a menos no total (' + PCT.format(diffPct) + '% do custo maior)</div></div>' +
+      '<div class="w-detail">Consórcio: <b>' + BRL.format(cons.totalPago) + '</b> no total, parcela de <b>' +
+      BRL.format(cons.primeira) + '</b> subindo com o reajuste até <b>' + BRL.format(cons.ultima) +
+      '</b>. Financiamento ' + (p.finSistema === "sac" ? "SAC" : "Price") + ': <b>' + BRL.format(totalFin) +
+      '</b> no total, parcela inicial de <b>' + BRL.format(fin.primeira) + '</b>. ' +
+      (consCheaper
+        ? 'O consórcio sai mais barato neste cenário — em troca, o bem só vem na contemplação, sem data garantida (sorteio ou lance); no financiamento ele é seu desde o primeiro dia.'
+        : 'Neste cenário o financiamento sai mais barato no total — e ainda entrega o bem desde o primeiro dia, sem depender de sorteio ou lance.') +
+      ' Em valores de hoje (descontando pelo reajuste suposto), a diferença é de <b>' +
+      BRL.format(Math.abs(diffPv)) + '</b> a favor do ' + (diffPv >= 0 ? "consórcio" : "financiamento") + '.</div>';
+    animateHero("con-winner", Math.abs(diff));
+    if (activeTab === 3)
+      setSticky("Menor custo total", cheaperName, Math.abs(diff), "con-winner");
+
+    // decomposição do total pago no consórcio
+    var decompTotal = Math.max(cons.totalPago, 0.01);
+    var pctComum = cons.totComum / decompTotal * 100;
+    var pctTaxas = cons.totTaxas / decompTotal * 100;
+    var pctResto = Math.max(0, 100 - pctComum - pctTaxas);
+    var restoValor = cons.totSeguro + cons.lanceBolso;
+    var decomp =
+      '<div class="con-decomp"><div class="w-split" role="img" aria-label="Do total pago no consórcio, ' +
+      BRL.format(cons.totComum) + ' são fundo comum, ' + BRL.format(cons.totTaxas) +
+      ' são taxa de administração e fundo de reserva' +
+      (restoValor > 0 ? ' e ' + BRL.format(restoValor) + ' são seguro e lance do bolso' : '') + '.">' +
+      '<div class="w-split-bar"><span style="background:var(--nevoa);width:' + pctComum.toFixed(1) + '%"></span>' +
+      '<span style="background:var(--yellow);width:' + pctTaxas.toFixed(1) + '%"></span>' +
+      (pctResto > 0 ? '<span style="background:var(--info);width:' + pctResto.toFixed(1) + '%"></span>' : '') +
+      '</div><div class="w-split-legend">' +
+      '<span><span class="sw" style="background:var(--nevoa)"></span>Fundo comum <b class="num">' + BRL.format(cons.totComum) + '</b> (' + PCT.format(pctComum) + '%)</span>' +
+      '<span><span class="sw" style="background:var(--yellow)"></span>Administração + reserva <b class="num">' + BRL.format(cons.totTaxas) + '</b> (' + PCT.format(pctTaxas) + '%)</span>' +
+      (restoValor > 0 ? '<span><span class="sw" style="background:var(--info)"></span>Seguro' +
+        (cons.lanceBolso > 0 ? ' + lance do bolso' : '') + ' <b class="num">' + BRL.format(restoValor) + '</b> (' + PCT.format(pctResto) + '%)</span>' : '') +
+      '</div></div></div>';
+
+    $("con-card-consorcio").className = "sys-card" + (consCheaper ? " is-cheaper" : "");
+    $("con-card-consorcio").innerHTML =
+      '<h3 id="con-card-consorcio-title"><span class="dot" style="background:var(--c-lci)"></span>Consórcio' +
+      (consCheaper ? '<span class="badge">menor custo total</span>' : '') + '</h3>' +
+      '<p class="sys-desc">Sem juros: administração de ' + PCT.format(p.adm * 100) + '% e reserva de ' +
+      PCT.format(p.reserva * 100) + '% sobre a carta, diluídas nas parcelas, com reajuste de ' +
+      PCT.format(p.reajuste * 100) + '% a.a. (' + p.indice + ').</p>' +
+      '<div class="stat-grid">' +
+        stat("Parcela inicial", BRL.format(cons.primeira), true) +
+        stat("Última parcela", BRL.format(cons.ultima), true) +
+        stat("Parcela no mês " + p.contemplacao + " (contemplação suposta)", BRL.format(cons.parcelaCont)) +
+        stat("Carta na contemplação suposta", BRL.format(cons.cartaCont)) +
+        (p.lanceTipo === "embutido" && p.lance > 0
+          ? stat("Crédito liberado (após lance embutido)", BRL.format(cons.credito)) : "") +
+        (p.lanceTipo === "livre" && p.lance > 0
+          ? stat("Lance do bolso no mês " + p.contemplacao, BRL.format(cons.lanceValor)) : "") +
+        stat("Total pago", BRL.format(cons.totalPago), true) +
+        stat("Taxas no total (administração + reserva)", BRL.format(cons.totTaxas)) +
+        stat("Administração + reserva", PCT.format((p.adm + p.reserva) * 100) + "% da carta") +
+        stat("Total em valores de hoje", BRL.format(cons.pv)) +
+      '</div>' + decomp +
+      '<div class="extra-box"><h4>O preço da espera</h4><p>Supondo contemplação no mês <b>' +
+      p.contemplacao + '</b>, você pagaria ' + p.contemplacao + ' parcelas antes de ter o bem — e a data real pode ser bem antes ou só no fim do grupo. Sorteio e lance não têm data garantida.</p></div>';
+
+    $("con-card-financiamento").className = "sys-card" + (!consCheaper ? " is-cheaper" : "");
+    $("con-card-financiamento").innerHTML =
+      '<h3 id="con-card-financiamento-title"><span class="dot" style="background:var(--c-cdb)"></span>Financiamento ' +
+      (p.finSistema === "sac" ? "SAC" : "Price") +
+      (!consCheaper ? '<span class="badge">menor custo total</span>' : '') + '</h3>' +
+      '<p class="sys-desc">Mesmo bem e mesmo prazo, a ' + PCT.format(p.finTaxa * 100) + '% a.m. (' +
+      PCT.format(annualFromMonthly(p.finTaxa)) + '% a.a.), sem TR, seguros nem tarifas. O bem é seu desde o primeiro dia.</p>' +
+      '<div class="stat-grid">' +
+        stat("Valor financiado", BRL.format(financiado)) +
+        stat("Entrada", BRL.format(p.finEntrada)) +
+        stat("Primeira parcela", BRL.format(fin.primeira), true) +
+        stat("Última parcela", BRL.format(fin.ultima), true) +
+        stat("Parcela média", BRL.format(fin.media)) +
+        stat("Total pago (com entrada)", BRL.format(totalFin), true) +
+        stat("Total de juros", BRL.format(fin.totalJuros)) +
+        stat("Juros sobre o financiado", financiado > 0 ? PCT.format(fin.totalJuros / financiado * 100) + "%" : "—") +
+        stat("Total em valores de hoje", BRL.format(pvFin)) +
+      '</div>' +
+      '<div class="extra-box"><h4>Você economiza quanto?</h4><p>' +
+      (consCheaper
+        ? 'Neste cenário, o consórcio custa <span class="saving num">' + BRL.format(diff) +
+          '</span> a menos que o financiamento no total nominal — a economia é o prêmio por esperar a contemplação.'
+        : 'Neste cenário, não economiza: o consórcio custa <b class="num">' + BRL.format(Math.abs(diff)) +
+          '</b> a mais que o financiamento no total nominal. Taxa de administração alta, reajuste forte ou juros baixos viram esse jogo.') +
+      '</p></div>';
+
+    // gráfico: parcela do consórcio x parcela do financiamento
+    var steps = Math.min(p.prazo, 72);
+    var times = [];
+    for (var i = 0; i <= steps; i++) times.push(Math.round(p.prazo * i / steps));
+    times = times.filter(function(t, idx){ return idx === 0 || t > times[idx - 1]; });
+    function parcelaEm(rows, t){
+      if (!rows.length) return 0;
+      var row = rows[Math.min(Math.max(t, 1), rows.length) - 1];
+      return row ? (row.parcela !== undefined ? row.parcela : row.payment) : 0;
+    }
+    var series = [
+      { prod: { name: "Consórcio", color: "var(--c-lci)" },
+        values: times.map(function(t){ return parcelaEm(cons.rows, t); }) },
+      { prod: { name: "Financiamento", color: "var(--c-cdb)" },
+        values: times.map(function(t){ return parcelaEm(fin.rows, t); }) }
+    ];
+    renderChart("con-chart-box", "con-chart-tip", "con-chart-legend", series, times, p.prazo,
+      { unidade: "meses" }, { whenPrefix: "Parcela em ", areaIndex: 0 });
+    var svg = $("con-chart-box").querySelector("svg");
+    if (svg) svg.setAttribute("aria-label",
+      "Gráfico de linhas da parcela mensal do consórcio e do financiamento ao longo do prazo.");
+
+    // tabela ano a ano do consórcio
+    var years = {};
+    cons.rows.forEach(function(r){
+      var y = Math.ceil(r.m / 12);
+      years[y] = years[y] || { carta: r.carta, parcela: r.parcela, pagoAno: 0, acumulado: 0 };
+      years[y].pagoAno += r.parcela;
+      years[y].acumulado = r.acumulado;
+    });
+    var anoCont = Math.ceil(p.contemplacao / 12);
+    var head = '<thead><tr><th scope="col">Ano</th><th scope="col">Carta reajustada</th>' +
+      '<th scope="col">Parcela/mês</th><th scope="col">Pago no ano</th><th scope="col">Acumulado</th></tr></thead>';
+    var bodyRows = Object.keys(years).map(function(y){
+      var a = years[y];
+      var isCont = Number(y) === anoCont;
+      return '<tr' + (isCont ? ' class="is-contemplacao"' : '') + '><td>Ano ' + y +
+        (isCont ? ' · contemplação suposta (mês ' + p.contemplacao + ')' : '') + '</td><td>' +
+        NUM2.format(a.carta) + '</td><td>' + NUM2.format(a.parcela) + '</td><td>' +
+        NUM2.format(a.pagoAno) + '</td><td>' + NUM2.format(a.acumulado) + '</td></tr>';
+    }).join("");
+    $("con-table").innerHTML = head + '<tbody>' + bodyRows + '</tbody>';
+  }
+
   function renderAll(){
     renderRendaFixa();
     renderFundos();
     renderFinanciamento();
+    renderConsorcio();
     updateRateChips();
   }
 
   /* ============================================================
      Abas
      ============================================================ */
-  var tabs = [$("tab-renda-fixa"), $("tab-fundos"), $("tab-financiamento"), $("tab-como-calculo")];
-  var panels = [$("panel-renda-fixa"), $("panel-fundos"), $("panel-financiamento"), $("panel-como-calculo")];
-  var TAB_KEYS = ["renda-fixa", "fundos", "financiamento", "como-calculo"];
+  var tabs = [$("tab-renda-fixa"), $("tab-fundos"), $("tab-financiamento"), $("tab-consorcio"), $("tab-como-calculo")];
+  var panels = [$("panel-renda-fixa"), $("panel-fundos"), $("panel-financiamento"), $("panel-consorcio"), $("panel-como-calculo")];
+  var TAB_KEYS = ["renda-fixa", "fundos", "financiamento", "consorcio", "como-calculo"];
   var activeTab = 0;
   function selectTab(idx, focus){
     activeTab = idx;
@@ -2509,10 +2974,11 @@
       panels[i].hidden = i !== idx;
     });
     if (focus) tabs[idx].focus();
-    if (idx === 3) hideSticky();
+    if (idx === 4) hideSticky();
     if (idx === 0) renderRendaFixa();
     else if (idx === 1) renderFundos();
     else if (idx === 2) renderFinanciamento();
+    else if (idx === 3) renderConsorcio();
   }
   tabs.forEach(function(tab, i){
     tab.addEventListener("click", function(){ selectTab(i, false); });
@@ -2694,6 +3160,96 @@
   });
 
   /* ============================================================
+     Controles — consórcio
+     ============================================================ */
+  var conPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-conpreset]"));
+  var conReajusteBtns = Array.prototype.slice.call(document.querySelectorAll("[data-conreajuste]"));
+  function clearConPresets(){ conPresetBtns.forEach(function(b){ b.removeAttribute("aria-pressed"); }); }
+  function clearConReajustePresets(){ conReajusteBtns.forEach(function(b){ b.removeAttribute("aria-pressed"); }); }
+  function syncConsSliders(){
+    var vc = parseNum($("con-carta").value);
+    if (isFinite(vc)) $("con-carta-range").value = Math.min(1000000, Math.max(10000, vc));
+    var vp = parseNum($("con-prazo").value);
+    if (isFinite(vp)) $("con-prazo-range").value = Math.min(240, Math.max(12, vp));
+    var vm = parseNum($("con-contemplacao").value);
+    if (isFinite(vm)) $("con-contemplacao-range").value = Math.min(240, Math.max(1, vm));
+  }
+  ["con-carta","con-prazo","con-adm","con-reserva","con-seguro","con-reajuste","con-indice",
+   "con-contemplacao","con-lance-tipo","con-lance",
+   "con-fin-entrada","con-fin-taxa","con-fin-sistema"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "con-prazo") clearConPresets();
+      if (id === "con-reajuste") clearConReajustePresets();
+      syncConsSliders();
+      renderConsorcio();
+    });
+    $(id).addEventListener("change", renderConsorcio);
+  });
+  $("con-carta-range").addEventListener("input", function(){
+    $("con-carta").value = fmtInput(parseFloat($("con-carta-range").value), 0);
+    renderConsorcio();
+  });
+  $("con-prazo-range").addEventListener("input", function(){
+    $("con-prazo").value = $("con-prazo-range").value;
+    clearConPresets();
+    renderConsorcio();
+  });
+  $("con-contemplacao-range").addEventListener("input", function(){
+    $("con-contemplacao").value = $("con-contemplacao-range").value;
+    renderConsorcio();
+  });
+  conPresetBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("con-prazo").value = btn.getAttribute("data-conpreset");
+      clearConPresets();
+      btn.setAttribute("aria-pressed", "true");
+      syncConsSliders();
+      renderConsorcio();
+    });
+  });
+  conReajusteBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $("con-reajuste").value = fmtInput(parseFloat(btn.getAttribute("data-conreajuste")), 2);
+      clearConReajustePresets();
+      btn.setAttribute("aria-pressed", "true");
+      renderConsorcio();
+    });
+  });
+  // Valores típicos por tipo de bem (médias BCB jun/2026; editáveis).
+  var CON_DEFAULTS = {
+    imovel:  { carta:300000, prazo:200, adm:21.19, reserva:2, reajuste:5,
+               indice:"INCC", contemplacao:60, finTaxa:1.10, finSistema:"sac" },
+    veiculo: { carta:90000, prazo:84, adm:15.16, reserva:2, reajuste:5,
+               indice:"preço do bem", contemplacao:36, finTaxa:1.97, finSistema:"price" }
+  };
+  $("con-tipo").addEventListener("change", function(){
+    var d = CON_DEFAULTS[$("con-tipo").value] || CON_DEFAULTS.imovel;
+    $("con-carta").value = fmtInput(d.carta, 0);
+    $("con-prazo").value = d.prazo;
+    $("con-adm").value = fmtInput(d.adm, 2);
+    $("con-reserva").value = fmtInput(d.reserva, 2);
+    $("con-seguro").value = "0";
+    $("con-reajuste").value = fmtInput(d.reajuste, 2);
+    $("con-indice").value = d.indice;
+    $("con-contemplacao").value = d.contemplacao;
+    $("con-lance-tipo").value = "nenhum";
+    $("con-lance").value = "0";
+    $("con-fin-entrada").value = "0";
+    $("con-fin-taxa").value = fmtInput(d.finTaxa, 2);
+    $("con-fin-sistema").value = d.finSistema;
+    clearConPresets(); clearConReajustePresets();
+    conPresetBtns.forEach(function(b){
+      if (Number(b.getAttribute("data-conpreset")) === d.prazo) b.setAttribute("aria-pressed", "true");
+    });
+    conReajusteBtns.forEach(function(b){
+      if (Number(b.getAttribute("data-conreajuste")) === d.reajuste) b.setAttribute("aria-pressed", "true");
+    });
+    syncConsSliders();
+    renderConsorcio();
+  });
+  syncConsSliders();
+
+  /* ============================================================
      Compartilhar simulação (parâmetros na URL) e imprimir
      ============================================================ */
   var SHARE_BASE = "https://koddin.github.io/comparador-de-investimentos/";
@@ -2787,8 +3343,8 @@
     }
     var fv = parseNum($("f-prazo").value);
     if (isFinite(fv)) $("f-prazo-range").value = Math.min(180, Math.max(1, fv));
-    clearPresets(); clearFPresets(); clearFinPresets();
-    syncMoneySliders();
+    clearPresets(); clearFPresets(); clearFinPresets(); clearConPresets(); clearConReajustePresets();
+    syncMoneySliders(); syncConsSliders();
     var aba = params.get("aba");
     var idx = TAB_KEYS.indexOf(aba);
     if (idx > 0) selectTab(idx, false);
@@ -2903,8 +3459,10 @@
   }
   ["inicial","aporte","f-inicial","f-aporte","meta-valor","meta-inicial",
    "fin-bem","fin-entrada","fin-extra","ct-valor","ct-parcela","ct-tarifas",
-   "prop-valor","pa-tarifa","pa-seguro","pb-tarifa","pb-seguro"].forEach(function(id){ formatOnBlur(id, 0); });
-  ["cdi","selic","ipca","taxa-tesouro","taxa-adm","fin-taxa","pa-taxa","pb-taxa"].forEach(function(id){ formatOnBlur(id, 2); });
+   "prop-valor","pa-tarifa","pa-seguro","pb-tarifa","pb-seguro",
+   "con-carta","con-seguro","con-fin-entrada"].forEach(function(id){ formatOnBlur(id, 0); });
+  ["cdi","selic","ipca","taxa-tesouro","taxa-adm","fin-taxa","pa-taxa","pb-taxa",
+   "con-adm","con-reserva","con-reajuste","con-lance","con-fin-taxa"].forEach(function(id){ formatOnBlur(id, 2); });
   formatOnBlur("taxa-tr", 4);
 
   /* ---------- início ---------- */

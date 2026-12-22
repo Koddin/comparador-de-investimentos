@@ -1,6 +1,6 @@
 # Comparador de Investimentos — Finança em Código
 
-Ferramenta web da **Finança em Código** ([@financaemcodigo](https://www.instagram.com/financaemcodigo/)) para comparar investimentos brasileiros de renda fixa e fundos pelo **que sobra depois do imposto de renda** — porque é o valor que efetivamente fica com o investidor. A conta é aberta: premissas, fórmulas e fontes oficiais ficam na tela. Inclui ainda uma caixa de ferramentas de **financiamento** (SAC x Price, amortização extra e taxa efetiva de contrato).
+Ferramenta web da **Finança em Código** ([@financaemcodigo](https://www.instagram.com/financaemcodigo/)) para comparar investimentos brasileiros de renda fixa e fundos pelo **que sobra depois do imposto de renda** — porque é o valor que efetivamente fica com o investidor. A conta é aberta: premissas, fórmulas e fontes oficiais ficam na tela. Inclui ainda uma caixa de ferramentas de **crédito**: financiamento (SAC x Price, amortização extra e taxa efetiva de contrato) e **consórcio x financiamento**.
 
 🔗 **Demo ao vivo:** https://koddin.github.io/comparador-de-investimentos/
 
@@ -17,6 +17,13 @@ Compara **renda fixa longo prazo, renda fixa curto prazo, multimercado, ações,
 - **Amortização extra** mensal, com opção de reduzir prazo ou parcela e economia calculada
 - **Taxa efetiva de contrato**: descobre a taxa embutida a partir de valor financiado, parcela e prazo, com CET aproximado incluindo tarifas
 - **Comparador de propostas** A/B pelo custo total
+
+### Consórcio
+- **Consórcio x financiamento** do mesmo bem, no mesmo prazo: quanto economiza no total (nominal e em valores de hoje) e qual é o preço da espera pela contemplação
+- Taxa de administração e fundo de reserva **totais sobre a carta**, diluídos nas parcelas, com valores típicos editáveis por tipo de bem (imóvel/veículo)
+- **Reajuste anual do grupo** (INCC, IPCA, IGP-M, preço do bem…) aplicado à carta e às parcelas, com parcela inicial, do ano da contemplação suposta e final
+- Cenário de **contemplação** (sorteio/lance, sem data garantida) e **lance** livre ou embutido, com crédito liberado e parcela recalculada
+- Gráfico de parcelas, tabela ano a ano e decomposição do total pago (fundo comum × taxas)
 
 ### Tributação modelada com fidelidade
 - **IR regressivo** (22,5% → 20% → 17,5% → 15%), calculado por lote de aporte
