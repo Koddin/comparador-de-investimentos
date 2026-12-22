@@ -1,6 +1,6 @@
-# Comparador de Investimentos
+# Comparador de Investimentos — Finança em Código
 
-Ferramenta web para comparar investimentos brasileiros de renda fixa e fundos pelo **rendimento líquido de imposto de renda** — porque é o valor que efetivamente fica com o investidor. Inclui ainda uma caixa de ferramentas de **financiamento** (SAC x Price, amortização extra e taxa efetiva de contrato).
+Ferramenta web da **Finança em Código** ([@financaemcodigo](https://www.instagram.com/financaemcodigo/)) para comparar investimentos brasileiros de renda fixa e fundos pelo **que sobra depois do imposto de renda** — porque é o valor que efetivamente fica com o investidor. A conta é aberta: premissas, fórmulas e fontes oficiais ficam na tela. Inclui ainda uma caixa de ferramentas de **financiamento** (SAC x Price, amortização extra e taxa efetiva de contrato).
 
 🔗 **Demo ao vivo:** https://koddin.github.io/comparador-de-investimentos/
 
@@ -32,12 +32,13 @@ Compara **renda fixa longo prazo, renda fixa curto prazo, multimercado, ações,
 Selic, CDI, TR e IPCA (12 meses) são buscados ao abrir a página diretamente nas **APIs públicas do Banco Central do Brasil** (SGS — séries 432, 4389, 226 e 13522), com a data do dado exibida na tela. Sem conexão, a ferramenta usa valores de referência sinalizados; qualquer taxa pode ser editada para simular cenários.
 
 ### Extras
-Compartilhar simulação por link com parâmetros, imprimir/salvar PDF e aba **"Como calculo"** com fórmulas, fontes oficiais e premissas.
+Compartilhar simulação por link com parâmetros, imprimir/salvar PDF, aba **"Como calculo"** com fórmulas, fontes oficiais e premissas, equivalência CDB x LCI calculada no cenário, sliders sincronizados de valor/aporte, resultado fixo no celular e **formulário de feedback** (nome, e-mail e mensagem) com envio por relay de formulário, sem exibir o endereço de destino na página.
 
 ## Tecnologias
 
 - HTML, CSS e JavaScript puros — sem frameworks e sem etapa de build
-- Arquivo único (`index.html`), responsivo, com modo claro/escuro
+- Arquivo único (`index.html`), responsivo (celular primeiro), com modo claro/escuro
+- Identidade visual da Finança em Código: marinho `#18163D`, amarelo-sinal `#FEE400`, Sora/Inter/JetBrains Mono
 - Fetch nas APIs do Banco Central (CORS liberado pela fonte oficial)
 
 ## Como rodar localmente
@@ -55,5 +56,5 @@ Ferramenta educacional. As simulações usam premissas editáveis e não constit
 
 ## Autor
 
-**Giovane Amaral** — Finanças · Marketing · Tecnologia
-[LinkedIn](https://www.linkedin.com/in/giovane-amaral/)
+**Finança em Código** — tecnologia pra você não perder dinheiro
+[Instagram](https://www.instagram.com/financaemcodigo/) · [LinkedIn](https://www.linkedin.com/in/giovane-amaral/)
