@@ -3548,23 +3548,17 @@
 
   /* ============================================================
      Feedback — formulário sem exibir o e-mail de destino.
-     O envio usa o FormSubmit (relay formulário->e-mail, sem backend):
-     o endpoint é montado em tempo de execução a partir de fragmentos
-     invertidos, para o endereço não aparecer na interface nem como
-     texto puro no código-fonte. Na primeira mensagem enviada, o
-     serviço manda um e-mail de ativação para a caixa de destino;
-     depois de ativado, ele fornece um alias (hash) que pode
-     substituir os fragmentos abaixo — aí o endereço some de vez
-     do código. Troca futura: FEEDBACK_ALIAS = "hash recebido".
+     O envio usa o FormSubmit (relay formulário->e-mail, sem backend)
+     pelo alias (hash) fornecido no e-mail de ativação, para o
+     endereço de destino não aparecer na interface nem no código.
      ============================================================ */
-  var FEEDBACK_ALIAS = ""; // alias do FormSubmit após a ativação (opcional)
+  var FEEDBACK_ALIAS = "7d2152dd4f443cbc9af8d7175950e80e";
   function feedbackEndpoint(){
-    if (FEEDBACK_ALIAS) return "https://formsubmit.co/ajax/" + FEEDBACK_ALIAS;
-    var frag = [".noisivtrax", "moc.liamg@otatnoc"];
-    var addr = frag.map(function(f){ return f.split("").reverse().join(""); }).join("");
-    return "https://formsubmit.co/ajax/" + addr;
+    return "https://formsubmit.co/ajax/" + FEEDBACK_ALIAS;
   }
   var fbDialog = $("feedback-dialog");
+  var fbSending = false;
+  var fbAbort = null; // AbortController do envio em andamento (se houver)
   function openFeedback(){
     $("fb-status").className = "fb-status";
     $("fb-status").textContent = "";
@@ -3573,6 +3567,7 @@
     $("fb-nome").focus();
   }
   function closeFeedback(){
+    if (fbAbort) fbAbort.abort(); // fechar no meio cancela o envio pendurado
     if (typeof fbDialog.close === "function" && fbDialog.open) fbDialog.close();
     else fbDialog.removeAttribute("open");
   }
@@ -3603,38 +3598,102 @@
       return;
     }
     if ($("fb-honey").value) return; // honeypot: robô preencheu, ignora em silêncio
+    if (fbSending) return; // já há um envio em andamento
     var btn = $("fb-send");
+    fbSending = true;
     btn.disabled = true;
     btn.textContent = "Enviando…";
     status.className = "fb-status";
-    fetch(feedbackEndpoint(), {
+    status.textContent = "";
+    /* Timeout obrigatório: sem ele, uma resposta que nunca chega do
+       FormSubmit (servidor lento/fora do ar, rede do celular) deixava o
+       botão preso em "Enviando…" para sempre — foi o bug de 22/12/2026.
+       Com AbortController + relógio, a UI sempre resolve em sucesso,
+       erro ou tempo esgotado, com a mensagem preservada para tentar
+       de novo. */
+    var controller = (typeof AbortController === "function") ? new AbortController() : null;
+    fbAbort = controller;
+    var timedOut = false;
+    var timer = setTimeout(function(){
+      timedOut = true;
+      if (controller) controller.abort();
+    }, 15000);
+    function finish(ok, msg){
+      clearTimeout(timer);
+      fbAbort = null;
+      fbSending = false;
+      btn.disabled = false;
+      status.className = "fb-status on " + (ok ? "ok" : "err");
+      status.textContent = msg;
+      if (ok){
+        $("feedback-form").reset();
+        btn.textContent = "Enviar feedback";
+        setTimeout(closeFeedback, 2600);
+      } else {
+        btn.textContent = "Tentar enviar de novo";
+      }
+    }
+    var thanks = "Obrigado, " + nome.split(" ")[0] + "! Seu feedback foi enviado. Se precisar, respondemos no e-mail que você informou.";
+    var request = fetch(feedbackEndpoint(), {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      signal: controller ? controller.signal : undefined,
       body: JSON.stringify({
         nome: nome,
         email: email,
         mensagem: mensagem,
         _subject: "Feedback — Comparador de Investimentos (Finança em Código)",
+        _replyto: email,
         _template: "table",
         _captcha: "false",
+        _url: window.location.href,
         pagina: window.location.href
       })
-    }).then(function(res){
-      return res.json().catch(function(){ return {}; }).then(function(data){
-        if (!res.ok || (data && data.success === "false")) throw new Error("envio recusado");
+    });
+    /* Rede de segurança para navegador sem AbortController: mesmo que a
+       requisição nunca volte, a corrida com o relógio resolve a UI. */
+    var deadline = new Promise(function(resolve, reject){
+      setTimeout(function(){
+        if (timedOut) reject(new Error("tempo esgotado"));
+      }, 15100);
+    });
+    Promise.race([request, deadline]).then(function(res){
+      /* O FormSubmit responde HTTP 200 até quando recusa (ex.: formulário
+         ainda não ativado), com {"success":"false","message":"..."}.
+         E em falha do serviço pode vir HTML em vez de JSON. Por isso:
+         lê como texto, tenta JSON e decide pelo conteúdo — nunca só
+         pelo status, e HTML inesperado vira erro tratável, não trava. */
+      return res.text().then(function(text){
+        var data = {};
+        try { data = JSON.parse(text); } catch (e) { /* não era JSON */ }
+        var success = data && (data.success === true || data.success === "true");
+        var message = (data && data.message) ? String(data.message) : "";
+        if (res.ok && success) return finish(true, thanks);
+        if (/activ/i.test(message)){
+          /* Primeira mensagem: o FormSubmit segura o envio e manda o
+             e-mail de ativação para a caixa de destino; depois de
+             ativado, entrega o que ficou retido (guarda por 30 dias).
+             Para quem escreveu, a mensagem foi recebida — mostrar erro
+             aqui só faria a pessoa reenviar e gerar outro e-mail de
+             ativação. A ativação em si é tarefa do dono da caixa. */
+          return finish(true, thanks);
+        }
+        throw new Error("envio recusado");
       });
-    }).then(function(){
-      status.className = "fb-status on ok";
-      status.textContent = "Obrigado, " + nome.split(" ")[0] + "! Seu feedback foi enviado. Se precisar, respondemos no e-mail que você informou.";
-      $("feedback-form").reset();
-      btn.textContent = "Enviar feedback";
-      btn.disabled = false;
-      setTimeout(closeFeedback, 2600);
-    }).catch(function(){
-      status.className = "fb-status on err";
-      status.textContent = "Não conseguimos enviar agora. Confira sua conexão e tente de novo em instantes — sua mensagem continua preenchida aqui.";
-      btn.textContent = "Tentar enviar de novo";
-      btn.disabled = false;
+    }).catch(function(err){
+      if (err && err.name === "AbortError" && !timedOut){
+        /* Usuário fechou o diálogo no meio do envio: só restaura o
+           botão, sem mensagem de erro para ninguém ver. */
+        clearTimeout(timer);
+        fbAbort = null;
+        fbSending = false;
+        btn.disabled = false;
+        btn.textContent = "Enviar feedback";
+        return;
+      }
+      finish(false, timedOut
+        ? "O envio demorou demais e foi interrompido. Confira sua conexão e tente de novo — sua mensagem continua preenchida aqui."
+        : "Não conseguimos enviar agora. Confira sua conexão e tente de novo em instantes — sua mensagem continua preenchida aqui.");
     });
   });
 
