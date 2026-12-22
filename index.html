@@ -3548,13 +3548,17 @@
 
   /* ============================================================
      Feedback — formulário sem exibir o e-mail de destino.
-     O envio usa o FormSubmit (relay formulário->e-mail, sem backend)
-     pelo alias (hash) fornecido no e-mail de ativação, para o
-     endereço de destino não aparecer na interface nem no código.
+     O envio usa o Web3Forms (relay formulário->e-mail, sem backend).
+     A access key é pública por desenho: ela só identifica o
+     formulário e roteia as mensagens para a caixa cadastrada —
+     não é senha, não dá acesso à conta e o endereço de destino
+     não aparece na interface nem no código.
+     Formulário "Feedback — Comparador de Investimentos" no
+     Web3Forms (plano gratuito, captcha desativado).
      ============================================================ */
-  var FEEDBACK_ALIAS = "7d2152dd4f443cbc9af8d7175950e80e";
+  var FEEDBACK_ACCESS_KEY = "0637a7e5-a72b-4836-a568-1bf1388eb2e3";
   function feedbackEndpoint(){
-    return "https://formsubmit.co/ajax/" + FEEDBACK_ALIAS;
+    return "https://api.web3forms.com/submit";
   }
   var fbDialog = $("feedback-dialog");
   var fbSending = false;
@@ -3606,8 +3610,9 @@
     status.className = "fb-status";
     status.textContent = "";
     /* Timeout obrigatório: sem ele, uma resposta que nunca chega do
-       FormSubmit (servidor lento/fora do ar, rede do celular) deixava o
-       botão preso em "Enviando…" para sempre — foi o bug de 22/12/2026.
+       serviço de formulário (servidor lento/fora do ar, rede do
+       celular) deixava o botão preso em "Enviando…" para sempre —
+       foi o bug de 22/12/2026, com o serviço anterior.
        Com AbortController + relógio, a UI sempre resolve em sucesso,
        erro ou tempo esgotado, com a mensagem preservada para tentar
        de novo. */
@@ -3634,19 +3639,23 @@
       }
     }
     var thanks = "Obrigado, " + nome.split(" ")[0] + "! Seu feedback foi enviado. Se precisar, respondemos no e-mail que você informou.";
+    if (FEEDBACK_ACCESS_KEY === "COLE_SUA_CHAVE_AQUI"){
+      /* Chave ainda não configurada: não finge envio nem trava a tela. */
+      return finish(false, "O feedback está temporariamente indisponível. Tente de novo mais tarde — sua mensagem continua preenchida aqui.");
+    }
     var request = fetch(feedbackEndpoint(), {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       signal: controller ? controller.signal : undefined,
       body: JSON.stringify({
-        nome: nome,
+        access_key: FEEDBACK_ACCESS_KEY,
+        name: nome,
         email: email,
-        mensagem: mensagem,
-        _subject: "Feedback — Comparador de Investimentos (Finança em Código)",
-        _replyto: email,
-        _template: "table",
-        _captcha: "false",
-        _url: window.location.href,
+        message: mensagem,
+        subject: "Feedback — Comparador de Investimentos (Finança em Código)",
+        from_name: "Comparador de Investimentos — Finança em Código",
+        replyto: email,
+        botcheck: "",
         pagina: window.location.href
       })
     });
@@ -3658,26 +3667,15 @@
       }, 15100);
     });
     Promise.race([request, deadline]).then(function(res){
-      /* O FormSubmit responde HTTP 200 até quando recusa (ex.: formulário
-         ainda não ativado), com {"success":"false","message":"..."}.
-         E em falha do serviço pode vir HTML em vez de JSON. Por isso:
+      /* O Web3Forms responde JSON com {"success":true/false,...}.
+         Em falha do serviço pode vir HTML em vez de JSON. Por isso:
          lê como texto, tenta JSON e decide pelo conteúdo — nunca só
          pelo status, e HTML inesperado vira erro tratável, não trava. */
       return res.text().then(function(text){
         var data = {};
         try { data = JSON.parse(text); } catch (e) { /* não era JSON */ }
         var success = data && (data.success === true || data.success === "true");
-        var message = (data && data.message) ? String(data.message) : "";
         if (res.ok && success) return finish(true, thanks);
-        if (/activ/i.test(message)){
-          /* Primeira mensagem: o FormSubmit segura o envio e manda o
-             e-mail de ativação para a caixa de destino; depois de
-             ativado, entrega o que ficou retido (guarda por 30 dias).
-             Para quem escreveu, a mensagem foi recebida — mostrar erro
-             aqui só faria a pessoa reenviar e gerar outro e-mail de
-             ativação. A ativação em si é tarefa do dono da caixa. */
-          return finish(true, thanks);
-        }
         throw new Error("envio recusado");
       });
     }).catch(function(err){
